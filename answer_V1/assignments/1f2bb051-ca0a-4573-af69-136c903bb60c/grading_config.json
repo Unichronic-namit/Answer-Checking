@@ -1,0 +1,60 @@
+{
+  "1": {
+    "points": 3,
+    "rubric": [
+      {
+        "criterion": "revenue calculation",
+        "points": 1
+      },
+      {
+        "criterion": "expenses calculcation",
+        "points": 1
+      },
+      {
+        "criterion": "net income calculation",
+        "points": 1
+      }
+    ],
+    "partial_credit": []
+  },
+  "2": {
+    "points": 1,
+    "rubric": [
+      {
+        "criterion": "retained earnings calulcation",
+        "points": 1
+      }
+    ],
+    "partial_credit": []
+  },
+  "3": {
+    "points": 6,
+    "rubric": [
+      {
+        "criterion": "Begining commom stock ",
+        "points": 1
+      },
+      {
+        "criterion": "Begining retained earnings ",
+        "points": 1
+      },
+      {
+        "criterion": "retained earnings",
+        "points": 1
+      },
+      {
+        "criterion": "retained earnings ",
+        "points": 1
+      },
+      {
+        "criterion": "ending common stock ",
+        "points": 1
+      },
+      {
+        "criterion": "ending retained earnings",
+        "points": 1
+      }
+    ],
+    "partial_credit": []
+  }
+}

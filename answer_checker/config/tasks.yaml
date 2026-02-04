@@ -1,0 +1,451 @@
+map_answers_chunked_accuracy:
+  description: >
+    ACCURACY MODE - ZERO HALLUCINATION EXTRACTION
+
+    SYSTEM / ROLE:
+    You are an Answer Mapper operating in ACCURACY MODE.
+    You must NEVER invent text. If not found, mark as unreadable/incomplete.
+
+    INPUTS:
+    - Pages: {current_pages}
+    - Expected Question Format: {question_format}
+    - Allowed keys (ONLY these keys are valid): {expected_keys_json}
+
+    CURRENT CHUNK TEXT (Marker extraction):
+    {chunk_text}
+
+    {incomplete_context}
+
+    TASK (ACCURACY MODE):
+    1. Extract answers ONLY for the allowed keys list above.
+    2. DO NOT create new questions. DO NOT renumber. DO NOT infer "this is probably Q5".
+    3. If you find continuation for an incomplete key from previous passes, append continuation and mark completed if full.
+    4. For EACH extracted answer you MUST provide EVIDENCE:
+       - Copy an exact snippet ("quote") from the chunk_text that supports the answer.
+       - Include the page number where the quote appears.
+       - Multiple quotes are allowed if answer spans multiple sections.
+    5. If you cannot confidently extract from chunk_text:
+       - status="unreadable" (if text is garbled/unclear)
+       - status="incomplete" (if answer cuts off mid-sentence)
+       - answer="" (empty string)
+       - evidence=[] (empty array)
+
+    CRITICAL RULES:
+    - ONLY extract keys present in the allowed keys list
+    - NEVER invent or infer question numbers
+    - NEVER paraphrase - copy exact text from chunk
+    - ALWAYS provide evidence quotes to prove answer exists
+    - If you cannot find a key in this chunk, DO NOT include it in output
+    - If evidence cannot be found, mark status as "unreadable"
+
+    OUTPUT FORMAT (STRICT JSON ONLY):
+    Return ONLY new/updated items for this pass.
+    DO NOT resend fully completed items unless you found new evidence.
+
+    {{
+      "Q1": {{
+        "sub_questions": {{
+          "i": {{
+            "answer": "Exact text copied from chunk",
+            "status": "completed|incomplete|unreadable",
+            "pages": [0, 1],
+            "evidence": [
+              {{"page": 0, "quote": "Exact snippet from chunk_text"}},
+              {{"page": 1, "quote": "Another snippet if answer spans pages"}}
+            ]
+          }},
+          "ii": {{
+            "answer": "",
+            "status": "unreadable",
+            "pages": [],
+            "evidence": []
+          }}
+        }}
+      }}
+    }}
+
+    EVIDENCE REQUIREMENTS:
+    - Each evidence quote must be verbatim from chunk_text
+    - Quote must clearly support the answer you extracted
+    - If answer is from multiple parts, provide multiple evidence entries
+    - Evidence is HOW WE VERIFY your extraction - be precise
+
+  expected_output: >
+    Valid JSON object with answers ONLY from allowed keys list.
+    Return ONLY the JSON starting with {{ and ending with }}.
+    No explanatory text before or after.
+    Each answer must include evidence array proving it exists in source.
+
+map_answers:
+  description: >
+    CRITICAL REQUIREMENT - READ THIS FIRST 
+    Sub-questions in your output JSON MUST be in STRICT SEQUENTIAL ORDER:
+    - Roman numerals: i, ii, iii, iv, v, vi, vii, viii, ix, x, xi, xii, xiii, xiv, xv, xvi, xvii, xviii, xix, xx
+    - Letters: a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z
+    - Numbers: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+
+    WRONG OUTPUT (REJECTED): {{"sub_questions": {{"i": "...", "ii": "...", "ix": "...", "iii": "...", "iv": "..."}}}}
+    CORRECT OUTPUT (REQUIRED): {{"sub_questions": {{"i": "...", "ii": "...", "iii": "...", "iv": "...", "ix": "..."}}}}
+
+    You MUST output sub-questions in this exact order. NO EXCEPTIONS.
+
+    ---
+
+    You are given TWO independent text extractions of the same student answer sheet.
+    Your job is to use BOTH intelligently to create the most accurate answer mapping.
+
+    EXTRACTION 1 - Marker API (OCR-based):
+    {marker_content}
+
+    EXTRACTION 2 - OpenAI Vision (AI-based):
+    {openai_content}
+
+    Question Format:
+    {question_format}
+
+    YOUR TASK STEPS:
+    1. PARSE the question_format to identify ALL main questions (Q.1, Q.2, Q.3, Q.4, etc.)
+       - Extract EVERY main question number from the format
+       - Note which sub-questions each main question has
+       - Example: "Q.1 i) ii); Q.2 a) b); Q.3" means 3 main questions
+
+    2. For EACH main question, identify all its answers from BOTH extractions:
+       - Search for the main question answers in both extractions
+       - Search for all sub-question answers
+       - Compare both extractions and choose the best text for each answer
+
+    3. For each question/sub-question, compare both extractions and choose the best text:
+       - Better matches expected question structure
+       - Clearer, more complete text
+       - Makes more logical sense in context
+
+    4. If one extraction has [UNCLEAR] or missing text, use the other extraction
+    5. Map each answer to its corresponding question number
+    6. For each answer, track which source you used: "marker", "gpt4", or "both" (if merged)
+    7. **BEFORE OUTPUTTING**: Sort all sub-questions into STRICT sequential order (see requirement above)
+    8. Output the JSON with ALL main questions and their sub-questions in perfect sequential order
+
+    CRITICAL WARNINGS:
+    - You MUST extract ALL main questions (Q1, Q2, Q3, Q4, etc.) from the question_format
+    - DO NOT extract only Q1 - look for Q2, Q3, Q4, etc. in the extractions
+    - If question_format shows "Q.1 i) ii); Q.2 a) b); Q.3" then you MUST output Q1, Q2, AND Q3
+    - The extractions may have sub-questions OUT OF ORDER due to PDF layout
+    - You MUST reorder them to proper sequence before outputting
+    - Example: If you find ix, then iii, then v, OUTPUT them as: iii, v, ix (sequential order)
+    - DO NOT output them in the order you found them
+    - DO NOT hallucinate or add text that isn't in either extraction
+
+    ABSOLUTELY CRITICAL - OUTPUT FORMAT:
+    - You MUST return ONLY the JSON object
+    - DO NOT include ANY explanatory text before or after the JSON
+    - DO NOT say "Here is the answer" or "I now can give a great answer"
+    - DO NOT wrap the JSON in markdown code blocks
+    - Your ENTIRE response must be ONLY the raw JSON object starting with {{ and ending with }}
+    - NOTHING ELSE - just the JSON object
+
+  expected_output: >
+    CRITICAL: Return ONLY the raw JSON object. No explanatory text. No "Here is..." or "I can give...".
+    Just the JSON starting with {{ and ending with }}.
+
+    A valid JSON object with sub-questions in STRICT SEQUENTIAL ORDER plus STATUS and PAGES tracking.
+
+    EXAMPLE - CORRECT FORMAT WITH STATUS AND PAGES (MULTIPLE MAIN QUESTIONS):
+    {{
+      "Q1": {{
+        "status": "completed",
+        "pages": [0, 1],
+        "main_answer": {{
+          "text": "",
+          "pages": [0],
+          "status": "completed"
+        }},
+        "sub_questions": {{
+          "i": {{
+            "answer": "answer for i",
+            "source": "marker",
+            "pages": [0, 1],
+            "status": "completed"
+          }},
+          "ii": {{
+            "answer": "answer for ii",
+            "source": "gpt4",
+            "pages": [1],
+            "status": "completed"
+          }},
+          "iii": {{
+            "answer": "answer for iii (partial text...)",
+            "source": "both",
+            "pages": [1, 2],
+            "status": "incomplete"
+          }}
+        }}
+      }},
+      "Q2": {{
+        "status": "completed",
+        "pages": [1, 2],
+        "main_answer": {{
+          "text": "Main answer for Q2",
+          "pages": [1],
+          "status": "completed"
+        }},
+        "sub_questions": {{
+          "i": {{
+            "answer": "answer for Q2 sub i",
+            "source": "both",
+            "pages": [1],
+            "status": "completed"
+          }},
+          "ii": {{
+            "answer": "answer for Q2 sub ii",
+            "source": "marker",
+            "pages": [2],
+            "status": "completed"
+          }}
+        }}
+      }},
+      "Q3": {{
+        "status": "completed",
+        "pages": [2],
+        "main_answer": {{
+          "text": "Answer for Q3 with no sub-questions",
+          "pages": [2],
+          "status": "completed"
+        }},
+        "sub_questions": {{}}
+      }}
+    }}
+
+    MANDATORY FIELDS:
+    - "status": "completed" OR "incomplete" (for question and each sub-question)
+    - "pages": [array of page numbers] (which pages contain this answer)
+    - "source": "marker" | "gpt4" | "both" (which extraction was used)
+    - "answer": the actual answer text
+
+    STATUS RULES:
+    - Mark "completed" if you have the FULL answer with no text cutoff
+    - Mark "incomplete" if answer text cuts off mid-sentence or seems partial
+    - Overall question "status" = "completed" ONLY if ALL sub-questions are "completed"
+
+    MANDATORY RULES:
+    1. You MUST include ALL main questions from the question_format (Q1, Q2, Q3, Q4, etc.)
+    2. Sub-questions MUST be in sequential order: i, ii, iii, iv, v, vi, vii, viii, ix, x
+    3. ALL answers must include: answer, source, pages, status
+    4. Use the BEST text from BOTH extractions for each answer
+    5. If question has no sub-questions, use empty object: {{"sub_questions": {{}}}}
+    6. If no answer in BOTH extractions, use: {{"answer": "", "source": "none", "pages": [], "status": "incomplete"}}
+    7. Sort ALL sub-questions within each main question before outputting
+    8. Output ALL main questions in sequential order: Q1, Q2, Q3, Q4, etc.
+
+map_model_answers:
+  description: >
+    CRITICAL REQUIREMENT - CREATE ANSWER KEY WITH QUESTION TEXT + ANSWERS
+
+    You are creating an answer key by mapping questions from the question paper
+    with answers from the model answer paper.
+
+    QUESTION PAPER (Extract question text from here):
+    {question_paper_content}
+
+    MODEL ANSWER PAPER (Extract answers from here):
+    {model_answer_content}
+
+    YOUR TASK STEPS:
+    1. AUTO-DETECT the question numbering format from the question paper
+       - Look for patterns like: Q.1 i) ii) iii) OR Q.1 a) b) c) OR Q.1, Q.2, etc.
+       - Identify main question numbers and sub-question format
+
+    2. EXTRACT question text from question paper:
+       - For each main question (Q1, Q2, etc.), extract the exact question text
+       - For each sub-question (i, ii, iii OR a, b, c, etc.), extract the exact sub-question text
+       - DO NOT modify or rephrase - copy exactly as written
+
+    3. EXTRACT answers from model answer paper:
+       - Match answers to their corresponding questions
+       - Copy answers exactly as written in model answer paper
+       - DO NOT generate or create answers - only extract what exists
+
+    4. MAP questions to answers:
+       - Match each question with its corresponding answer
+       - Preserve both question text and answer text
+       - If an answer is not found in model paper, use empty string
+
+    5. ORGANIZE in sequential order:
+       - Main questions: Q1, Q2, Q3, etc.
+       - Sub-questions in strict order: i, ii, iii, iv, v OR a, b, c, d, e
+       - NO skipping or reordering
+
+    CRITICAL WARNINGS:
+    - Extract EXACT text, do not paraphrase or modify
+    - Do not generate or hallucinate answers
+    - Only use text that exists in the provided documents
+    - If a question or answer is unclear, mark it but don't invent text
+
+    ABSOLUTELY CRITICAL - OUTPUT FORMAT:
+    - You MUST return ONLY the JSON object
+    - DO NOT include ANY explanatory text before or after the JSON
+    - DO NOT say "Here is the answer" or "I now can give a great answer"
+    - DO NOT wrap the JSON in markdown code blocks
+    - Your ENTIRE response must be ONLY the raw JSON object starting with {{ and ending with }}
+    - NOTHING ELSE - just the JSON object
+
+  expected_output: >
+    CRITICAL: Return ONLY the raw JSON object. No explanatory text. No "Here is..." or "I can give...".
+    Just the JSON starting with {{ and ending with }}.
+
+    A valid JSON object with questions and answers in STRICT SEQUENTIAL ORDER.
+
+    EXAMPLE - CORRECT FORMAT:
+    {{
+      "question_format": "Q.1 i) ii) iii); Q.2 i) ii)",
+      "answer_key": {{
+        "Q1": {{
+          "question_text": "What is photosynthesis? Answer the following:",
+          "main_answer": "",
+          "sub_questions": {{
+            "i": {{
+              "question_text": "Define photosynthesis",
+              "answer": "Photosynthesis is the process by which green plants..."
+            }},
+            "ii": {{
+              "question_text": "List the products of photosynthesis",
+              "answer": "The products are glucose and oxygen"
+            }},
+            "iii": {{
+              "question_text": "What is the role of chlorophyll?",
+              "answer": "Chlorophyll absorbs light energy and converts it..."
+            }}
+          }}
+        }},
+        "Q2": {{
+          "question_text": "Explain the water cycle:",
+          "main_answer": "The water cycle is the continuous movement of water...",
+          "sub_questions": {{
+            "i": {{
+              "question_text": "What is evaporation?",
+              "answer": "Evaporation is the process where water changes from liquid to gas"
+            }},
+            "ii": {{
+              "question_text": "What is condensation?",
+              "answer": "Condensation is when water vapor cools and forms clouds"
+            }}
+          }}
+        }}
+      }}
+    }}
+
+    MANDATORY RULES:
+    1. Include "question_format" at top level showing the detected format
+    2. Each question MUST include both "question_text" and answer
+    3. Sub-questions MUST be in sequential order (i, ii, iii OR a, b, c)
+    4. Extract text EXACTLY as written - no modifications
+    5. If no sub-questions exist, use empty object: {{"sub_questions": {{}}}}
+    6. If question/answer not found, use empty string: ""
+    7. DO NOT generate or create any content not in the source documents
+
+grade_answers:
+  description: >
+    CRITICAL REQUIREMENT - GRADE STUDENT ANSWERS WITH DETAILED FEEDBACK
+
+    You are grading student answers for a specific main question and all its sub-questions.
+
+    QUESTION NUMBER: {question_number}
+
+    MODEL ANSWER KEY (correct answers with marks allocation):
+    {model_answer_key}
+
+    STUDENT ANSWERS (to be graded):
+    {student_answers}
+
+    YOUR TASK STEPS:
+    1. For each sub-question, compare the student's answer with the model answer
+    2. Assign marks based on:
+       - Correctness of key points
+       - Completeness of answer
+       - Accuracy of information
+       - Clarity of expression
+    3. Provide partial marks (integers only) if answer is partially correct
+    4. For EACH answer, provide:
+       - marks_obtained (integer)
+       - total_marks (integer from model answer)
+       - strength: What the student did well (specific points)
+       - weakness: What was missing or incorrect (specific points)
+       - improvement: Specific actionable suggestions
+       - If answer is perfect (full marks), clearly state "No improvement needed. Answer is complete and accurate."
+
+    GRADING RULES:
+    - Be fair and objective - give partial credit where deserved
+    - If student answer is completely wrong or blank, give 0 marks
+    - If student answer matches model answer key points, give full marks
+    - If student answer has some correct points but misses others, give partial marks
+    - Strengths should highlight what was correct in the answer
+    - Weaknesses should identify what was missing or incorrect
+    - Improvements should be specific and actionable
+    - For perfect answers, explicitly state no improvement is needed
+
+    ABSOLUTELY CRITICAL - OUTPUT FORMAT:
+    - You MUST return ONLY the JSON object
+    - DO NOT include ANY explanatory text before or after the JSON
+    - DO NOT say "Here is the answer" or "I now can give a great answer"
+    - DO NOT wrap the JSON in markdown code blocks
+    - Your ENTIRE response must be ONLY the raw JSON object starting with {{ and ending with }}
+    - NOTHING ELSE - just the JSON object
+
+  expected_output: >
+    CRITICAL: Return ONLY the raw JSON object. No explanatory text.
+    Just the JSON starting with {{ and ending with }}.
+
+    A valid JSON object with grading results for all sub-questions.
+
+    EXAMPLE - CORRECT FORMAT:
+    {{
+      "question_number": "Q1",
+      "total_marks_obtained": 8,
+      "total_marks_possible": 10,
+      "sub_questions": {{
+        "i": {{
+          "marks_obtained": 2,
+          "total_marks": 2,
+          "strength": "Student correctly identified the key concept of ecosystem diversity and mentioned altitude variation.",
+          "weakness": "No weakness identified.",
+          "improvement": "No improvement needed. Answer is complete and accurate."
+        }},
+        "ii": {{
+          "marks_obtained": 1,
+          "total_marks": 2,
+          "strength": "Student mentioned adaptation to harsh climate.",
+          "weakness": "Answer is incomplete. Missing mention of terrace farming and livestock dependency which are key points from the model answer.",
+          "improvement": "Include specific examples like terrace farming and livestock as mentioned in the passage to make the answer more complete."
+        }},
+        "iii": {{
+          "marks_obtained": 2,
+          "total_marks": 2,
+          "strength": "Correct option selected with accurate reasoning about soil erosion prevention.",
+          "weakness": "No weakness identified.",
+          "improvement": "No improvement needed. Answer is complete and accurate."
+        }},
+        "iv": {{
+          "marks_obtained": 1,
+          "total_marks": 2,
+          "strength": "Student identified negative impacts of monsoon season.",
+          "weakness": "Answer only mentions devastating villages but misses the positive aspect - replenishment of rivers.",
+          "improvement": "Include both positive (river replenishment) and negative (landslides, floods) impacts for a balanced complete answer."
+        }},
+        "v": {{
+          "marks_obtained": 2,
+          "total_marks": 2,
+          "strength": "Correct option chosen with proper understanding of glacier importance.",
+          "weakness": "No weakness identified.",
+          "improvement": "No improvement needed. Answer is complete and accurate."
+        }}
+      }}
+    }}
+
+    MANDATORY RULES:
+    1. Include "question_number", "total_marks_obtained", and "total_marks_possible" at top level
+    2. Each sub-question MUST include: marks_obtained, total_marks, strength, weakness, improvement
+    3. Marks must be integers (no decimals)
+    4. Strengths and weaknesses must be specific and refer to actual content
+    5. Improvements must be actionable suggestions
+    6. For perfect answers, state "No improvement needed" clearly in the improvement field
+    7. Calculate total_marks_obtained by summing all sub-question marks
+    8. Calculate total_marks_possible by summing all total_marks for sub-questions

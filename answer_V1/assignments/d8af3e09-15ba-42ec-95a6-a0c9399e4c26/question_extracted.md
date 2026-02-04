@@ -1,0 +1,58 @@
+
+
+ACCT  
+GB 1306
+
+# Financial Accounting Fall 2025
+
+![NYU Stern School of Business logo](30a26f2d17ca95672702bf50fb4f0242_img.jpg)
+
+NYU Stern School of Business logo
+
+## Quiz #1
+
+First Name \_\_\_\_\_\_\_\_\_\_ Last Name \_\_\_\_\_\_\_\_\_\_ (Print)
+
+Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available:
+
+| Beginning retained earnings | \$ 200 | Common stock             | 160   |
+|-----------------------------|--------|--------------------------|-------|
+| Cash                        | 270    | Ending retained earnings | ?     |
+| Other assets                | 430    | Expenses                 | 1,300 |
+| Revenues                    | 1,400  | Liabilities              | 310   |
+| Dividends                   | 70     |                          |       |
+
+### **Required:**
+
+1. Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.
+
+### BENNETT INCORPORATED Income Statement For the Year Ended December 31, 2025
+
+Revenues  
+Expenses  
+Net income
+
+(GO ON TO THE NEXT PAGE)
+
+2. Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?
+
+### BENNETT INCORPORATED Balance Sheet December 31, 2025
+
+Cash  
+Other assets  
+Total assets  
+Liabilities  
+Common stock  
+Retained Earnings  
+Total liabilities and stockholders' equity
+
+3. No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?
+
+### BENNETT INCORPORATED Statement of Stockholders' Equity For the Year Ended December 31, 2025
+
+|                 | Common Stock | Retained Earnings |
+|-----------------|--------------|-------------------|
+| Beginning       |              |                   |
+| Add: Net income |              |                   |
+| Less: Dividends |              |                   |
+| Ending          |              |                   |

@@ -1,0 +1,3925 @@
+{
+  "children": [
+    {
+      "html": "<h1>Section-A</h1><p>Q.</p><p>1.</p><p>---?</p><p>(i)</p><p>---?</p><p>Ans:-</p><p>Variation of ecosystem of the Himalayas affects in climate change and habitats, helps in rich variety of flora &amp; fauna also rare species like snow leopard and red panda.</p><p>(ii)</p><p>---?</p><p>Ans:-</p><p>People have adapted Himalaya's rugged terrain and harsh climate conditions.</p><p>(iii)</p><p>---?</p><p>Ans:-</p><p>(A) It prevents soil erosion &amp; makes arable land available on the steep slopes.</p><p>(iv)</p><p>---?</p><p>Ans:-</p><p>The monsoon season in the Himalayas brings devastating villages.</p><p>(v)</p><p>---?</p><p>Ans:-</p><p>(B) They are a major source of freshwater for the region and beyond.</p>",
+      "bbox": [
+        0,
+        0,
+        2245,
+        1588
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          2245,
+          0
+        ],
+        [
+          2245,
+          1588
+        ],
+        [
+          0,
+          1588
+        ]
+      ],
+      "id": "/page/0/Page/0",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/0/PageHeader/0",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 0,
+          "polygon": [
+            [
+              1014,
+              63
+            ],
+            [
+              1176,
+              63
+            ],
+            [
+              1176,
+              104
+            ],
+            [
+              1014,
+              104
+            ]
+          ],
+          "bbox": [
+            1014,
+            63,
+            1176,
+            104
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/PageHeader/1",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 0,
+          "polygon": [
+            [
+              1600,
+              38
+            ],
+            [
+              1928,
+              38
+            ],
+            [
+              1928,
+              127
+            ],
+            [
+              1600,
+              127
+            ]
+          ],
+          "bbox": [
+            1600,
+            38,
+            1928,
+            127
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/PageHeader/2",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 0,
+          "polygon": [
+            [
+              1962,
+              120
+            ],
+            [
+              2128,
+              120
+            ],
+            [
+              2128,
+              217
+            ],
+            [
+              1962,
+              217
+            ]
+          ],
+          "bbox": [
+            1962,
+            120,
+            2128,
+            217
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/SectionHeader/3",
+          "block_type": "SectionHeader",
+          "html": "<h1>Section-A</h1>",
+          "page": 0,
+          "polygon": [
+            [
+              915,
+              185
+            ],
+            [
+              1115,
+              185
+            ],
+            [
+              1115,
+              227
+            ],
+            [
+              915,
+              227
+            ]
+          ],
+          "bbox": [
+            915,
+            185,
+            1115,
+            227
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/4",
+          "block_type": "Text",
+          "html": "<p>Q.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              148,
+              260
+            ],
+            [
+              199,
+              260
+            ],
+            [
+              199,
+              296
+            ],
+            [
+              148,
+              296
+            ]
+          ],
+          "bbox": [
+            148,
+            260,
+            199,
+            296
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/5",
+          "block_type": "Text",
+          "html": "<p>1.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              334,
+              260
+            ],
+            [
+              383,
+              260
+            ],
+            [
+              383,
+              296
+            ],
+            [
+              334,
+              296
+            ]
+          ],
+          "bbox": [
+            334,
+            260,
+            383,
+            296
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/6",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              419,
+              255
+            ],
+            [
+              552,
+              255
+            ],
+            [
+              552,
+              296
+            ],
+            [
+              419,
+              296
+            ]
+          ],
+          "bbox": [
+            419,
+            255,
+            552,
+            296
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/7",
+          "block_type": "Text",
+          "html": "<p>(i)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              318,
+              366
+            ],
+            [
+              388,
+              366
+            ],
+            [
+              388,
+              419
+            ],
+            [
+              318,
+              419
+            ]
+          ],
+          "bbox": [
+            318,
+            366,
+            388,
+            419
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/8",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              415,
+              366
+            ],
+            [
+              509,
+              366
+            ],
+            [
+              509,
+              408
+            ],
+            [
+              415,
+              408
+            ]
+          ],
+          "bbox": [
+            415,
+            366,
+            509,
+            408
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/9",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 0,
+          "polygon": [
+            [
+              258,
+              419
+            ],
+            [
+              390,
+              419
+            ],
+            [
+              390,
+              466
+            ],
+            [
+              258,
+              466
+            ]
+          ],
+          "bbox": [
+            258,
+            419,
+            390,
+            466
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/10",
+          "block_type": "Text",
+          "html": "<p>Variation of ecosystem of the Himalayas affects in climate change and habitats, helps in rich variety of flora &amp; fauna also rare species like snow leopard and red panda.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              406,
+              414
+            ],
+            [
+              1708,
+              414
+            ],
+            [
+              1708,
+              628
+            ],
+            [
+              406,
+              628
+            ]
+          ],
+          "bbox": [
+            406,
+            414,
+            1708,
+            628
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/11",
+          "block_type": "Text",
+          "html": "<p>(ii)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              309,
+              692
+            ],
+            [
+              397,
+              692
+            ],
+            [
+              397,
+              744
+            ],
+            [
+              309,
+              744
+            ]
+          ],
+          "bbox": [
+            309,
+            692,
+            397,
+            744
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/12",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              698
+            ],
+            [
+              534,
+              698
+            ],
+            [
+              534,
+              740
+            ],
+            [
+              410,
+              740
+            ]
+          ],
+          "bbox": [
+            410,
+            698,
+            534,
+            740
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/13",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 0,
+          "polygon": [
+            [
+              258,
+              751
+            ],
+            [
+              381,
+              751
+            ],
+            [
+              381,
+              794
+            ],
+            [
+              258,
+              794
+            ]
+          ],
+          "bbox": [
+            258,
+            751,
+            381,
+            794
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/14",
+          "block_type": "Text",
+          "html": "<p>People have adapted Himalaya's rugged terrain and harsh climate conditions.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              419,
+              738
+            ],
+            [
+              1737,
+              738
+            ],
+            [
+              1737,
+              852
+            ],
+            [
+              419,
+              852
+            ]
+          ],
+          "bbox": [
+            419,
+            738,
+            1737,
+            852
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/15",
+          "block_type": "Text",
+          "html": "<p>(iii)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              291,
+              916
+            ],
+            [
+              388,
+              916
+            ],
+            [
+              388,
+              968
+            ],
+            [
+              291,
+              968
+            ]
+          ],
+          "bbox": [
+            291,
+            916,
+            388,
+            968
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/16",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              916
+            ],
+            [
+              554,
+              916
+            ],
+            [
+              554,
+              959
+            ],
+            [
+              410,
+              959
+            ]
+          ],
+          "bbox": [
+            410,
+            916,
+            554,
+            959
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/17",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 0,
+          "polygon": [
+            [
+              249,
+              976
+            ],
+            [
+              390,
+              976
+            ],
+            [
+              390,
+              1019
+            ],
+            [
+              249,
+              1019
+            ]
+          ],
+          "bbox": [
+            249,
+            976,
+            390,
+            1019
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/18",
+          "block_type": "Text",
+          "html": "<p>(A) It prevents soil erosion &amp; makes arable land available on the steep slopes.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              968
+            ],
+            [
+              1683,
+              968
+            ],
+            [
+              1683,
+              1073
+            ],
+            [
+              410,
+              1073
+            ]
+          ],
+          "bbox": [
+            410,
+            968,
+            1683,
+            1073
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/19",
+          "block_type": "Text",
+          "html": "<p>(iv)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              287,
+              1135
+            ],
+            [
+              388,
+              1135
+            ],
+            [
+              388,
+              1184
+            ],
+            [
+              287,
+              1184
+            ]
+          ],
+          "bbox": [
+            287,
+            1135,
+            388,
+            1184
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/20",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              1135
+            ],
+            [
+              536,
+              1135
+            ],
+            [
+              536,
+              1178
+            ],
+            [
+              410,
+              1178
+            ]
+          ],
+          "bbox": [
+            410,
+            1135,
+            536,
+            1178
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/21",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 0,
+          "polygon": [
+            [
+              262,
+              1194
+            ],
+            [
+              390,
+              1194
+            ],
+            [
+              390,
+              1230
+            ],
+            [
+              262,
+              1230
+            ]
+          ],
+          "bbox": [
+            262,
+            1194,
+            390,
+            1230
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/22",
+          "block_type": "Text",
+          "html": "<p>The monsoon season in the Himalayas brings devastating villages.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              1186
+            ],
+            [
+              1638,
+              1186
+            ],
+            [
+              1638,
+              1316
+            ],
+            [
+              410,
+              1316
+            ]
+          ],
+          "bbox": [
+            410,
+            1186,
+            1638,
+            1316
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/23",
+          "block_type": "Text",
+          "html": "<p>(v)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              305,
+              1354
+            ],
+            [
+              381,
+              1354
+            ],
+            [
+              381,
+              1405
+            ],
+            [
+              305,
+              1405
+            ]
+          ],
+          "bbox": [
+            305,
+            1354,
+            381,
+            1405
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/24",
+          "block_type": "Text",
+          "html": "<p>---?</p>",
+          "page": 0,
+          "polygon": [
+            [
+              410,
+              1354
+            ],
+            [
+              550,
+              1354
+            ],
+            [
+              550,
+              1397
+            ],
+            [
+              410,
+              1397
+            ]
+          ],
+          "bbox": [
+            410,
+            1354,
+            550,
+            1397
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/25",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 0,
+          "polygon": [
+            [
+              246,
+              1418
+            ],
+            [
+              390,
+              1418
+            ],
+            [
+              390,
+              1460
+            ],
+            [
+              246,
+              1460
+            ]
+          ],
+          "bbox": [
+            246,
+            1418,
+            390,
+            1460
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/26",
+          "block_type": "Text",
+          "html": "<p>(B) They are a major source of freshwater for the region and beyond.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              390,
+              1410
+            ],
+            [
+              1627,
+              1410
+            ],
+            [
+              1627,
+              1530
+            ],
+            [
+              390,
+              1530
+            ]
+          ],
+          "bbox": [
+            390,
+            1410,
+            1627,
+            1530
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {},
+      "page": 0
+    },
+    {
+      "html": "<p>(vi) ----?</p><p>Ans:- Climate change poses a serious threat to the glaciers, which are melting at an alarming rate.</p><p>(vii) ----?</p><p>Ans:- Sheer scale refers to <u>beauty of Himalayas</u>.</p><p>(viii) ----?</p><p>Ans:- (A) Land.</p><p>(ix) ----?</p><p>Ans:- (D) It focuses on the importance of spirituality in the region.</p><p>(x) ----?</p><p>Ans:-<br/>(i) Himalayas leads to serious threats such as melting of the glaciers at alarming rate.<br/>(ii) Due to this, damage in infrastructure, devastating villages occurs so, it needs the co-ordination of local communities.</p>",
+      "bbox": [
+        0,
+        0,
+        2245,
+        1588
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          2245,
+          0
+        ],
+        [
+          2245,
+          1588
+        ],
+        [
+          0,
+          1588
+        ]
+      ],
+      "id": "/page/1/Page/1",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/1/PageHeader/0",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 1,
+          "polygon": [
+            [
+              1032,
+              57
+            ],
+            [
+              1194,
+              57
+            ],
+            [
+              1194,
+              98
+            ],
+            [
+              1032,
+              98
+            ]
+          ],
+          "bbox": [
+            1032,
+            57,
+            1194,
+            98
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/PageHeader/1",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 1,
+          "polygon": [
+            [
+              1618,
+              38
+            ],
+            [
+              1948,
+              38
+            ],
+            [
+              1948,
+              125
+            ],
+            [
+              1618,
+              125
+            ]
+          ],
+          "bbox": [
+            1618,
+            38,
+            1948,
+            125
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/PageHeader/2",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 1,
+          "polygon": [
+            [
+              2047,
+              122
+            ],
+            [
+              2202,
+              122
+            ],
+            [
+              2202,
+              220
+            ],
+            [
+              2047,
+              220
+            ]
+          ],
+          "bbox": [
+            2047,
+            122,
+            2202,
+            220
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/3",
+          "block_type": "Text",
+          "html": "<p>(vi) ----?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              338,
+              233
+            ],
+            [
+              585,
+              233
+            ],
+            [
+              585,
+              284
+            ],
+            [
+              338,
+              284
+            ]
+          ],
+          "bbox": [
+            338,
+            233,
+            585,
+            284
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/4",
+          "block_type": "Text",
+          "html": "<p>Ans:- Climate change poses a serious threat to the glaciers, which are melting at an alarming rate.</p>",
+          "page": 1,
+          "polygon": [
+            [
+              334,
+              292
+            ],
+            [
+              1813,
+              292
+            ],
+            [
+              1813,
+              428
+            ],
+            [
+              334,
+              428
+            ]
+          ],
+          "bbox": [
+            334,
+            292,
+            1813,
+            428
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/5",
+          "block_type": "Text",
+          "html": "<p>(vii) ----?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              316,
+              504
+            ],
+            [
+              621,
+              504
+            ],
+            [
+              621,
+              562
+            ],
+            [
+              316,
+              562
+            ]
+          ],
+          "bbox": [
+            316,
+            504,
+            621,
+            562
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/6",
+          "block_type": "Text",
+          "html": "<p>Ans:- Sheer scale refers to <u>beauty of Himalayas</u>.</p>",
+          "page": 1,
+          "polygon": [
+            [
+              312,
+              565
+            ],
+            [
+              1544,
+              565
+            ],
+            [
+              1544,
+              649
+            ],
+            [
+              312,
+              649
+            ]
+          ],
+          "bbox": [
+            312,
+            565,
+            1544,
+            649
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/7",
+          "block_type": "Text",
+          "html": "<p>(viii) ----?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              303,
+              676
+            ],
+            [
+              590,
+              676
+            ],
+            [
+              590,
+              725
+            ],
+            [
+              303,
+              725
+            ]
+          ],
+          "bbox": [
+            303,
+            676,
+            590,
+            725
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/8",
+          "block_type": "Text",
+          "html": "<p>Ans:- (A) Land.</p>",
+          "page": 1,
+          "polygon": [
+            [
+              325,
+              732
+            ],
+            [
+              682,
+              732
+            ],
+            [
+              682,
+              778
+            ],
+            [
+              325,
+              778
+            ]
+          ],
+          "bbox": [
+            325,
+            732,
+            682,
+            778
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/9",
+          "block_type": "Text",
+          "html": "<p>(ix) ----?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              325,
+              841
+            ],
+            [
+              565,
+              841
+            ],
+            [
+              565,
+              897
+            ],
+            [
+              325,
+              897
+            ]
+          ],
+          "bbox": [
+            325,
+            841,
+            565,
+            897
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/10",
+          "block_type": "Text",
+          "html": "<p>Ans:- (D) It focuses on the importance of spirituality in the region.</p>",
+          "page": 1,
+          "polygon": [
+            [
+              312,
+              901
+            ],
+            [
+              1753,
+              901
+            ],
+            [
+              1753,
+              1021
+            ],
+            [
+              312,
+              1021
+            ]
+          ],
+          "bbox": [
+            312,
+            901,
+            1753,
+            1021
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/11",
+          "block_type": "Text",
+          "html": "<p>(x) ----?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              343,
+              1070
+            ],
+            [
+              572,
+              1070
+            ],
+            [
+              572,
+              1116
+            ],
+            [
+              343,
+              1116
+            ]
+          ],
+          "bbox": [
+            343,
+            1070,
+            572,
+            1116
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/12",
+          "block_type": "Text",
+          "html": "<p>Ans:-<br/>(i) Himalayas leads to serious threats such as melting of the glaciers at alarming rate.<br/>(ii) Due to this, damage in infrastructure, devastating villages occurs so, it needs the co-ordination of local communities.</p>",
+          "page": 1,
+          "polygon": [
+            [
+              307,
+              1121
+            ],
+            [
+              1679,
+              1121
+            ],
+            [
+              1679,
+              1405
+            ],
+            [
+              307,
+              1405
+            ]
+          ],
+          "bbox": [
+            307,
+            1121,
+            1679,
+            1405
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3"
+      },
+      "page": 1
+    },
+    {
+      "html": "<img alt=\"Synergy Group of Schools logo\" src=\"1df14e8a75f3f3fcf750749dbbd2c3f1_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div><h2>SYNERGY GROUP OF SCHOOLS, AMBEJOGAIEducate Empower Excel</h2><p>PT 01 / 02 / 03 / 04, SA 01 / 02, AT 01 / 02 / 03 / 04 /, PRACTICAL</p><p>Student's Name : _____</p><p>Subject : _____ Grade : _____ Exam Roll No. : _____ Date : / / 20</p><p>Q.</p><p>2.</p><p>----?</p><p>(i)</p><p>----?</p><p>Ans:-</p><p>In the introduction, the researcher links literacy rates with educational policy to highlight <u>Global average</u>.</p><p>(ii)</p><p>----?</p><p>Ans:-</p><p>(D) Primary objective.</p><p>(iii)</p><p>----?</p><p>Ans:-</p><ol style=\"list-style-type: none\"><li>① Educational access.</li><li>② Government investment.</li></ol><p>(iv)</p><p>----?</p><p>Ans:-</p><p>Sentence 1: Poverty<br/>Sentence 2: Social inequality.</p><p>(v)</p><p>----?</p><p>Ans:-</p><p>(A) Geographic disparity and gender disparity.</p><p>(vi)</p><p>----?</p><p>Ans:-</p><p>Literacy rate in rural areas much lower due to poverty and lack of infrastructure as well as social inequality. Due to such reasons literacy rate is much lower in rural areas.</p>",
+      "bbox": [
+        0,
+        0,
+        1588,
+        2245
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1588,
+          0
+        ],
+        [
+          1588,
+          2245
+        ],
+        [
+          0,
+          2245
+        ]
+      ],
+      "id": "/page/2/Page/2",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/2/Picture/0",
+          "block_type": "Picture",
+          "html": "<img alt=\"Synergy Group of Schools logo\" src=\"1df14e8a75f3f3fcf750749dbbd2c3f1_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div>",
+          "page": 2,
+          "polygon": [
+            [
+              15,
+              40
+            ],
+            [
+              192,
+              40
+            ],
+            [
+              192,
+              217
+            ],
+            [
+              15,
+              217
+            ]
+          ],
+          "bbox": [
+            15,
+            40,
+            192,
+            217
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {
+            "1df14e8a75f3f3fcf750749dbbd2c3f1_img.jpg": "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"
+          }
+        },
+        {
+          "id": "/page/2/SectionHeader/1",
+          "block_type": "SectionHeader",
+          "html": "<h2>SYNERGY GROUP OF SCHOOLS, AMBEJOGAIEducate Empower Excel</h2>",
+          "page": 2,
+          "polygon": [
+            [
+              209,
+              53
+            ],
+            [
+              1397,
+              53
+            ],
+            [
+              1397,
+              184
+            ],
+            [
+              209,
+              184
+            ]
+          ],
+          "bbox": [
+            209,
+            53,
+            1397,
+            184
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/2",
+          "block_type": "Text",
+          "html": "<p>PT 01 / 02 / 03 / 04, SA 01 / 02, AT 01 / 02 / 03 / 04 /, PRACTICAL</p>",
+          "page": 2,
+          "polygon": [
+            [
+              222,
+              204
+            ],
+            [
+              1235,
+              204
+            ],
+            [
+              1235,
+              246
+            ],
+            [
+              222,
+              246
+            ]
+          ],
+          "bbox": [
+            222,
+            204,
+            1235,
+            246
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/3",
+          "block_type": "Text",
+          "html": "<p>Student's Name : _____</p>",
+          "page": 2,
+          "polygon": [
+            [
+              22,
+              287
+            ],
+            [
+              1437,
+              287
+            ],
+            [
+              1437,
+              327
+            ],
+            [
+              22,
+              327
+            ]
+          ],
+          "bbox": [
+            22,
+            287,
+            1437,
+            327
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/4",
+          "block_type": "Text",
+          "html": "<p>Subject : _____ Grade : _____ Exam Roll No. : _____ Date : / / 20</p>",
+          "page": 2,
+          "polygon": [
+            [
+              19,
+              379
+            ],
+            [
+              1430,
+              379
+            ],
+            [
+              1430,
+              422
+            ],
+            [
+              19,
+              422
+            ]
+          ],
+          "bbox": [
+            19,
+            379,
+            1430,
+            422
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/5",
+          "block_type": "Text",
+          "html": "<p>Q.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              147,
+              547
+            ],
+            [
+              198,
+              547
+            ],
+            [
+              198,
+              585
+            ],
+            [
+              147,
+              585
+            ]
+          ],
+          "bbox": [
+            147,
+            547,
+            198,
+            585
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/6",
+          "block_type": "Text",
+          "html": "<p>2.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              282,
+              547
+            ],
+            [
+              333,
+              547
+            ],
+            [
+              333,
+              585
+            ],
+            [
+              282,
+              585
+            ]
+          ],
+          "bbox": [
+            282,
+            547,
+            333,
+            585
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/7",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              545
+            ],
+            [
+              489,
+              545
+            ],
+            [
+              489,
+              585
+            ],
+            [
+              368,
+              585
+            ]
+          ],
+          "bbox": [
+            368,
+            545,
+            489,
+            585
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/8",
+          "block_type": "Text",
+          "html": "<p>(i)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              262,
+              648
+            ],
+            [
+              344,
+              648
+            ],
+            [
+              344,
+              698
+            ],
+            [
+              262,
+              698
+            ]
+          ],
+          "bbox": [
+            262,
+            648,
+            344,
+            698
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/9",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              648
+            ],
+            [
+              519,
+              648
+            ],
+            [
+              519,
+              698
+            ],
+            [
+              368,
+              698
+            ]
+          ],
+          "bbox": [
+            368,
+            648,
+            519,
+            698
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/10",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              252,
+              709
+            ],
+            [
+              363,
+              709
+            ],
+            [
+              363,
+              756
+            ],
+            [
+              252,
+              756
+            ]
+          ],
+          "bbox": [
+            252,
+            709,
+            363,
+            756
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/11",
+          "block_type": "Text",
+          "html": "<p>In the introduction, the researcher links literacy rates with educational policy to highlight <u>Global average</u>.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              707
+            ],
+            [
+              1376,
+              707
+            ],
+            [
+              1376,
+              880
+            ],
+            [
+              368,
+              880
+            ]
+          ],
+          "bbox": [
+            368,
+            707,
+            1376,
+            880
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/12",
+          "block_type": "Text",
+          "html": "<p>(ii)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              290,
+              922
+            ],
+            [
+              363,
+              922
+            ],
+            [
+              363,
+              974
+            ],
+            [
+              290,
+              974
+            ]
+          ],
+          "bbox": [
+            290,
+            922,
+            363,
+            974
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/13",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              922
+            ],
+            [
+              497,
+              922
+            ],
+            [
+              497,
+              974
+            ],
+            [
+              368,
+              974
+            ]
+          ],
+          "bbox": [
+            368,
+            922,
+            497,
+            974
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/14",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              257,
+              983
+            ],
+            [
+              363,
+              983
+            ],
+            [
+              363,
+              1030
+            ],
+            [
+              257,
+              1030
+            ]
+          ],
+          "bbox": [
+            257,
+            983,
+            363,
+            1030
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/15",
+          "block_type": "Text",
+          "html": "<p>(D) Primary objective.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              981
+            ],
+            [
+              895,
+              981
+            ],
+            [
+              895,
+              1048
+            ],
+            [
+              368,
+              1048
+            ]
+          ],
+          "bbox": [
+            368,
+            981,
+            895,
+            1048
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/16",
+          "block_type": "Text",
+          "html": "<p>(iii)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              260,
+              1093
+            ],
+            [
+              363,
+              1093
+            ],
+            [
+              363,
+              1142
+            ],
+            [
+              260,
+              1142
+            ]
+          ],
+          "bbox": [
+            260,
+            1093,
+            363,
+            1142
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/17",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1093
+            ],
+            [
+              504,
+              1093
+            ],
+            [
+              504,
+              1142
+            ],
+            [
+              368,
+              1142
+            ]
+          ],
+          "bbox": [
+            368,
+            1093,
+            504,
+            1142
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/18",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              273,
+              1156
+            ],
+            [
+              368,
+              1156
+            ],
+            [
+              368,
+              1198
+            ],
+            [
+              273,
+              1198
+            ]
+          ],
+          "bbox": [
+            273,
+            1156,
+            368,
+            1198
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/ListGroup/19",
+          "block_type": "ListGroup",
+          "html": "<ol style=\"list-style-type: none\"><li>① Educational access.</li><li>② Government investment.</li></ol>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1149
+            ],
+            [
+              1102,
+              1149
+            ],
+            [
+              1102,
+              1250
+            ],
+            [
+              368,
+              1250
+            ]
+          ],
+          "bbox": [
+            368,
+            1149,
+            1102,
+            1250
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/20",
+          "block_type": "Text",
+          "html": "<p>(iv)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              273,
+              1315
+            ],
+            [
+              363,
+              1315
+            ],
+            [
+              363,
+              1360
+            ],
+            [
+              273,
+              1360
+            ]
+          ],
+          "bbox": [
+            273,
+            1315,
+            363,
+            1360
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/21",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1315
+            ],
+            [
+              493,
+              1315
+            ],
+            [
+              493,
+              1360
+            ],
+            [
+              368,
+              1360
+            ]
+          ],
+          "bbox": [
+            368,
+            1315,
+            493,
+            1360
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/22",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              273,
+              1373
+            ],
+            [
+              368,
+              1373
+            ],
+            [
+              368,
+              1416
+            ],
+            [
+              273,
+              1416
+            ]
+          ],
+          "bbox": [
+            273,
+            1373,
+            368,
+            1416
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/23",
+          "block_type": "Text",
+          "html": "<p>Sentence 1: Poverty<br/>Sentence 2: Social inequality.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1367
+            ],
+            [
+              1184,
+              1367
+            ],
+            [
+              1184,
+              1486
+            ],
+            [
+              368,
+              1486
+            ]
+          ],
+          "bbox": [
+            368,
+            1367,
+            1184,
+            1486
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/24",
+          "block_type": "Text",
+          "html": "<p>(v)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              282,
+              1533
+            ],
+            [
+              363,
+              1533
+            ],
+            [
+              363,
+              1580
+            ],
+            [
+              282,
+              1580
+            ]
+          ],
+          "bbox": [
+            282,
+            1533,
+            363,
+            1580
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/25",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1533
+            ],
+            [
+              493,
+              1533
+            ],
+            [
+              493,
+              1580
+            ],
+            [
+              368,
+              1580
+            ]
+          ],
+          "bbox": [
+            368,
+            1533,
+            493,
+            1580
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/26",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              273,
+              1591
+            ],
+            [
+              368,
+              1591
+            ],
+            [
+              368,
+              1634
+            ],
+            [
+              273,
+              1634
+            ]
+          ],
+          "bbox": [
+            273,
+            1591,
+            368,
+            1634
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/27",
+          "block_type": "Text",
+          "html": "<p>(A) Geographic disparity and gender disparity.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1589
+            ],
+            [
+              1251,
+              1589
+            ],
+            [
+              1251,
+              1708
+            ],
+            [
+              368,
+              1708
+            ]
+          ],
+          "bbox": [
+            368,
+            1589,
+            1251,
+            1708
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/28",
+          "block_type": "Text",
+          "html": "<p>(vi)</p>",
+          "page": 2,
+          "polygon": [
+            [
+              285,
+              1755
+            ],
+            [
+              368,
+              1755
+            ],
+            [
+              368,
+              1802
+            ],
+            [
+              285,
+              1802
+            ]
+          ],
+          "bbox": [
+            285,
+            1755,
+            368,
+            1802
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/29",
+          "block_type": "Text",
+          "html": "<p>----?</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1755
+            ],
+            [
+              489,
+              1755
+            ],
+            [
+              489,
+              1802
+            ],
+            [
+              368,
+              1802
+            ]
+          ],
+          "bbox": [
+            368,
+            1755,
+            489,
+            1802
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/30",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 2,
+          "polygon": [
+            [
+              293,
+              1816
+            ],
+            [
+              368,
+              1816
+            ],
+            [
+              368,
+              1858
+            ],
+            [
+              293,
+              1858
+            ]
+          ],
+          "bbox": [
+            293,
+            1816,
+            368,
+            1858
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/2/Text/31",
+          "block_type": "Text",
+          "html": "<p>Literacy rate in rural areas much lower due to poverty and lack of infrastructure as well as social inequality. Due to such reasons literacy rate is much lower in rural areas.</p>",
+          "page": 2,
+          "polygon": [
+            [
+              368,
+              1813
+            ],
+            [
+              1387,
+              1813
+            ],
+            [
+              1387,
+              2081
+            ],
+            [
+              368,
+              2081
+            ]
+          ],
+          "bbox": [
+            368,
+            1813,
+            1387,
+            2081
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3"
+      },
+      "page": 2
+    },
+    {
+      "html": "<img alt=\"Synergy Group of Schools logo\" src=\"dc1e692e5b7efd8e5a2a790c458646d9_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div><p>(vii) ---?</p><p>Ans: (i) The need for targeted intervention in developing regions to improve global literacy. Reducing the literacy gap.<br/>(ii) especially in rural and marginalized communities, could increase literacy rates in developing regions.</p><p>(viii) ---?</p><p>Ans: (B) Close the literacy gap b/w developed &amp; developing countries.</p>",
+      "bbox": [
+        0,
+        0,
+        1588,
+        2245
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1588,
+          0
+        ],
+        [
+          1588,
+          2245
+        ],
+        [
+          0,
+          2245
+        ]
+      ],
+      "id": "/page/3/Page/3",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/3/PageHeader/0",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 3,
+          "polygon": [
+            [
+              627,
+              130
+            ],
+            [
+              803,
+              130
+            ],
+            [
+              803,
+              172
+            ],
+            [
+              627,
+              172
+            ]
+          ],
+          "bbox": [
+            627,
+            130,
+            803,
+            172
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/3/Picture/1",
+          "block_type": "Picture",
+          "html": "<img alt=\"Synergy Group of Schools logo\" src=\"dc1e692e5b7efd8e5a2a790c458646d9_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div>",
+          "page": 3,
+          "polygon": [
+            [
+              959,
+              101
+            ],
+            [
+              1076,
+              101
+            ],
+            [
+              1076,
+              217
+            ],
+            [
+              959,
+              217
+            ]
+          ],
+          "bbox": [
+            959,
+            101,
+            1076,
+            217
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {
+            "dc1e692e5b7efd8e5a2a790c458646d9_img.jpg": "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"
+          }
+        },
+        {
+          "id": "/page/3/PageHeader/2",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 3,
+          "polygon": [
+            [
+              1087,
+              96
+            ],
+            [
+              1416,
+              96
+            ],
+            [
+              1416,
+              217
+            ],
+            [
+              1087,
+              217
+            ]
+          ],
+          "bbox": [
+            1087,
+            96,
+            1416,
+            217
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/3/Text/3",
+          "block_type": "Text",
+          "html": "<p>(vii) ---?</p>",
+          "page": 3,
+          "polygon": [
+            [
+              239,
+              321
+            ],
+            [
+              514,
+              321
+            ],
+            [
+              514,
+              372
+            ],
+            [
+              239,
+              372
+            ]
+          ],
+          "bbox": [
+            239,
+            321,
+            514,
+            372
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/3/Text/4",
+          "block_type": "Text",
+          "html": "<p>Ans: (i) The need for targeted intervention in developing regions to improve global literacy. Reducing the literacy gap.<br/>(ii) especially in rural and marginalized communities, could increase literacy rates in developing regions.</p>",
+          "page": 3,
+          "polygon": [
+            [
+              257,
+              370
+            ],
+            [
+              1375,
+              370
+            ],
+            [
+              1375,
+              772
+            ],
+            [
+              257,
+              772
+            ]
+          ],
+          "bbox": [
+            257,
+            370,
+            1375,
+            772
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/3/Text/5",
+          "block_type": "Text",
+          "html": "<p>(viii) ---?</p>",
+          "page": 3,
+          "polygon": [
+            [
+              249,
+              812
+            ],
+            [
+              574,
+              812
+            ],
+            [
+              574,
+              868
+            ],
+            [
+              249,
+              868
+            ]
+          ],
+          "bbox": [
+            249,
+            812,
+            574,
+            868
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/3/Text/6",
+          "block_type": "Text",
+          "html": "<p>Ans: (B) Close the literacy gap b/w developed &amp; developing countries.</p>",
+          "page": 3,
+          "polygon": [
+            [
+              249,
+              866
+            ],
+            [
+              1387,
+              866
+            ],
+            [
+              1387,
+              983
+            ],
+            [
+              249,
+              983
+            ]
+          ],
+          "bbox": [
+            249,
+            866,
+            1387,
+            983
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3",
+        "2": "/page/2/SectionHeader/1"
+      },
+      "page": 3
+    },
+    {
+      "html": "<img alt=\"Synergy Group of Schools logo\" src=\"bb08c83fc8939517c6803d65c69dd06b_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div><h2>SYNERGY GROUP OF SCHOOLS, AMBEJOGAIEducate Empower Excel</h2><p>PT 01 / 02 / 03 / 04, SA 01 / 02, AT 01 / 02 / 03 / 04 /, PRACTICAL</p><p>(2)</p><p>Student's Name : _____</p><p>Subject : _____ Grade : _____ Exam Roll No. : _____ Date : / / 20</p><p>SECTION-B</p><p>Q. 3. ----?</p><p>B. ----?</p><p>Ans:-</p><h2>NOTICE</h2><p>INTERNATIONAL<br/>ENGLISH DAY</p><p>5<sup>th</sup> January 2026</p><h3>ENGLISH WEEK.</h3><p>It is informed to all the officer bearers of the English language club that our school is organising international English day. So, to arrange and to plan everything for this occasion we have arranged meeting be ready on 9<sup>th</sup> January 2026 at Auditorium on 8:00 am. For further information contact :</p><p>Jairam Reddy<br/>(Head of English club)</p>",
+      "bbox": [
+        0,
+        0,
+        1588,
+        2245
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1588,
+          0
+        ],
+        [
+          1588,
+          2245
+        ],
+        [
+          0,
+          2245
+        ]
+      ],
+      "id": "/page/4/Page/4",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/4/Picture/0",
+          "block_type": "Picture",
+          "html": "<img alt=\"Synergy Group of Schools logo\" src=\"bb08c83fc8939517c6803d65c69dd06b_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div>",
+          "page": 4,
+          "polygon": [
+            [
+              15,
+              42
+            ],
+            [
+              193,
+              42
+            ],
+            [
+              193,
+              222
+            ],
+            [
+              15,
+              222
+            ]
+          ],
+          "bbox": [
+            15,
+            42,
+            193,
+            222
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {
+            "bb08c83fc8939517c6803d65c69dd06b_img.jpg": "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"
+          }
+        },
+        {
+          "id": "/page/4/SectionHeader/1",
+          "block_type": "SectionHeader",
+          "html": "<h2>SYNERGY GROUP OF SCHOOLS, AMBEJOGAIEducate Empower Excel</h2>",
+          "page": 4,
+          "polygon": [
+            [
+              211,
+              56
+            ],
+            [
+              1399,
+              56
+            ],
+            [
+              1399,
+              184
+            ],
+            [
+              211,
+              184
+            ]
+          ],
+          "bbox": [
+            211,
+            56,
+            1399,
+            184
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/2/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/2",
+          "block_type": "Text",
+          "html": "<p>PT 01 / 02 / 03 / 04, SA 01 / 02, AT 01 / 02 / 03 / 04 /, PRACTICAL</p>",
+          "page": 4,
+          "polygon": [
+            [
+              225,
+              206
+            ],
+            [
+              1240,
+              206
+            ],
+            [
+              1240,
+              246
+            ],
+            [
+              225,
+              246
+            ]
+          ],
+          "bbox": [
+            225,
+            206,
+            1240,
+            246
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/3",
+          "block_type": "Text",
+          "html": "<p>(2)</p>",
+          "page": 4,
+          "polygon": [
+            [
+              1314,
+              179
+            ],
+            [
+              1370,
+              179
+            ],
+            [
+              1370,
+              217
+            ],
+            [
+              1314,
+              217
+            ]
+          ],
+          "bbox": [
+            1314,
+            179,
+            1370,
+            217
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/4",
+          "block_type": "Text",
+          "html": "<p>Student's Name : _____</p>",
+          "page": 4,
+          "polygon": [
+            [
+              25,
+              291
+            ],
+            [
+              1440,
+              291
+            ],
+            [
+              1440,
+              330
+            ],
+            [
+              25,
+              330
+            ]
+          ],
+          "bbox": [
+            25,
+            291,
+            1440,
+            330
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/5",
+          "block_type": "Text",
+          "html": "<p>Subject : _____ Grade : _____ Exam Roll No. : _____ Date : / / 20</p>",
+          "page": 4,
+          "polygon": [
+            [
+              22,
+              383
+            ],
+            [
+              1432,
+              383
+            ],
+            [
+              1432,
+              426
+            ],
+            [
+              22,
+              426
+            ]
+          ],
+          "bbox": [
+            22,
+            383,
+            1432,
+            426
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/6",
+          "block_type": "Text",
+          "html": "<p>SECTION-B</p>",
+          "page": 4,
+          "polygon": [
+            [
+              589,
+              424
+            ],
+            [
+              836,
+              424
+            ],
+            [
+              836,
+              469
+            ],
+            [
+              589,
+              469
+            ]
+          ],
+          "bbox": [
+            589,
+            424,
+            836,
+            469
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/7",
+          "block_type": "Text",
+          "html": "<p>Q. 3. ----?</p>",
+          "page": 4,
+          "polygon": [
+            [
+              157,
+              489
+            ],
+            [
+              477,
+              489
+            ],
+            [
+              477,
+              538
+            ],
+            [
+              157,
+              538
+            ]
+          ],
+          "bbox": [
+            157,
+            489,
+            477,
+            538
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/8",
+          "block_type": "Text",
+          "html": "<p>B. ----?</p>",
+          "page": 4,
+          "polygon": [
+            [
+              274,
+              543
+            ],
+            [
+              454,
+              543
+            ],
+            [
+              454,
+              592
+            ],
+            [
+              274,
+              592
+            ]
+          ],
+          "bbox": [
+            274,
+            543,
+            454,
+            592
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/9",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 4,
+          "polygon": [
+            [
+              236,
+              606
+            ],
+            [
+              333,
+              606
+            ],
+            [
+              333,
+              646
+            ],
+            [
+              236,
+              646
+            ]
+          ],
+          "bbox": [
+            236,
+            606,
+            333,
+            646
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/SectionHeader/10",
+          "block_type": "SectionHeader",
+          "html": "<h2>NOTICE</h2>",
+          "page": 4,
+          "polygon": [
+            [
+              654,
+              664
+            ],
+            [
+              857,
+              664
+            ],
+            [
+              857,
+              707
+            ],
+            [
+              654,
+              707
+            ]
+          ],
+          "bbox": [
+            654,
+            664,
+            857,
+            707
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/11",
+          "block_type": "Text",
+          "html": "<p>INTERNATIONAL<br/>ENGLISH DAY</p>",
+          "page": 4,
+          "polygon": [
+            [
+              568,
+              752
+            ],
+            [
+              992,
+              752
+            ],
+            [
+              992,
+              848
+            ],
+            [
+              568,
+              848
+            ]
+          ],
+          "bbox": [
+            568,
+            752,
+            992,
+            848
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/12",
+          "block_type": "Text",
+          "html": "<p>5<sup>th</sup> January 2026</p>",
+          "page": 4,
+          "polygon": [
+            [
+              393,
+              873
+            ],
+            [
+              743,
+              873
+            ],
+            [
+              743,
+              924
+            ],
+            [
+              393,
+              924
+            ]
+          ],
+          "bbox": [
+            393,
+            873,
+            743,
+            924
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/SectionHeader/13",
+          "block_type": "SectionHeader",
+          "html": "<h3>ENGLISH WEEK.</h3>",
+          "page": 4,
+          "polygon": [
+            [
+              573,
+              940
+            ],
+            [
+              1140,
+              940
+            ],
+            [
+              1140,
+              1016
+            ],
+            [
+              573,
+              1016
+            ]
+          ],
+          "bbox": [
+            573,
+            940,
+            1140,
+            1016
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/14",
+          "block_type": "Text",
+          "html": "<p>It is informed to all the officer bearers of the English language club that our school is organising international English day. So, to arrange and to plan everything for this occasion we have arranged meeting be ready on 9<sup>th</sup> January 2026 at Auditorium on 8:00 am. For further information contact :</p>",
+          "page": 4,
+          "polygon": [
+            [
+              362,
+              1097
+            ],
+            [
+              1357,
+              1097
+            ],
+            [
+              1357,
+              1531
+            ],
+            [
+              362,
+              1531
+            ]
+          ],
+          "bbox": [
+            362,
+            1097,
+            1357,
+            1531
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/4/Text/15",
+          "block_type": "Text",
+          "html": "<p>Jairam Reddy<br/>(Head of English club)</p>",
+          "page": 4,
+          "polygon": [
+            [
+              425,
+              1596
+            ],
+            [
+              846,
+              1596
+            ],
+            [
+              846,
+              1706
+            ],
+            [
+              425,
+              1706
+            ]
+          ],
+          "bbox": [
+            425,
+            1596,
+            846,
+            1706
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3",
+        "2": "/page/2/SectionHeader/1"
+      },
+      "page": 4
+    },
+    {
+      "html": "<img alt=\"Synergy Group of Schools logo\" src=\"afe5eb459b7c9cfe880b067777d876d8_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div><p>Q. 4. ---?</p><p>Ans:-</p><p>Sunita Bhaisan,<br/>S.K. School,<br/>Jaipur - XXXXXX,<br/>22 January 2026.</p><p>Sub: Acceptance of the invitation,</p><p>Respected Sunita Bhaisan,</p><p>I'm glad that you invited me to deliver a wonderful lecture on the beautiful topic i.e. 'life skills'. I will be present but, please let me know the date and timing for the lecture.</p><p>I was always wanted to meet the director of the school.<br/>Once again thank you for inviting me.</p><p>Thank you<br/>(director of<br/>school)</p>",
+      "bbox": [
+        0,
+        0,
+        1588,
+        2245
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1588,
+          0
+        ],
+        [
+          1588,
+          2245
+        ],
+        [
+          0,
+          2245
+        ]
+      ],
+      "id": "/page/5/Page/5",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/5/PageHeader/0",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 5,
+          "polygon": [
+            [
+              622,
+              130
+            ],
+            [
+              795,
+              130
+            ],
+            [
+              795,
+              175
+            ],
+            [
+              622,
+              175
+            ]
+          ],
+          "bbox": [
+            622,
+            130,
+            795,
+            175
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Picture/1",
+          "block_type": "Picture",
+          "html": "<img alt=\"Synergy Group of Schools logo\" src=\"afe5eb459b7c9cfe880b067777d876d8_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">Synergy Group of Schools logo</div></div>",
+          "page": 5,
+          "polygon": [
+            [
+              954,
+              101
+            ],
+            [
+              1068,
+              101
+            ],
+            [
+              1068,
+              215
+            ],
+            [
+              954,
+              215
+            ]
+          ],
+          "bbox": [
+            954,
+            101,
+            1068,
+            215
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {
+            "afe5eb459b7c9cfe880b067777d876d8_img.jpg": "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"
+          }
+        },
+        {
+          "id": "/page/5/PageHeader/2",
+          "block_type": "PageHeader",
+          "html": "",
+          "page": 5,
+          "polygon": [
+            [
+              1081,
+              96
+            ],
+            [
+              1408,
+              96
+            ],
+            [
+              1408,
+              217
+            ],
+            [
+              1081,
+              217
+            ]
+          ],
+          "bbox": [
+            1081,
+            96,
+            1408,
+            217
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/3",
+          "block_type": "Text",
+          "html": "<p>Q. 4. ---?</p>",
+          "page": 5,
+          "polygon": [
+            [
+              130,
+              327
+            ],
+            [
+              455,
+              327
+            ],
+            [
+              455,
+              374
+            ],
+            [
+              130,
+              374
+            ]
+          ],
+          "bbox": [
+            130,
+            327,
+            455,
+            374
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/4",
+          "block_type": "Text",
+          "html": "<p>Ans:-</p>",
+          "page": 5,
+          "polygon": [
+            [
+              227,
+              386
+            ],
+            [
+              323,
+              386
+            ],
+            [
+              323,
+              426
+            ],
+            [
+              227,
+              426
+            ]
+          ],
+          "bbox": [
+            227,
+            386,
+            323,
+            426
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/5",
+          "block_type": "Text",
+          "html": "<p>Sunita Bhaisan,<br/>S.K. School,<br/>Jaipur - XXXXXX,<br/>22 January 2026.</p>",
+          "page": 5,
+          "polygon": [
+            [
+              362,
+              440
+            ],
+            [
+              787,
+              440
+            ],
+            [
+              787,
+              648
+            ],
+            [
+              362,
+              648
+            ]
+          ],
+          "bbox": [
+            362,
+            440,
+            787,
+            648
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/6",
+          "block_type": "Text",
+          "html": "<p>Sub: Acceptance of the invitation,</p>",
+          "page": 5,
+          "polygon": [
+            [
+              360,
+              704
+            ],
+            [
+              1271,
+              704
+            ],
+            [
+              1271,
+              767
+            ],
+            [
+              360,
+              767
+            ]
+          ],
+          "bbox": [
+            360,
+            704,
+            1271,
+            767
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/7",
+          "block_type": "Text",
+          "html": "<p>Respected Sunita Bhaisan,</p>",
+          "page": 5,
+          "polygon": [
+            [
+              362,
+              814
+            ],
+            [
+              932,
+              814
+            ],
+            [
+              932,
+              864
+            ],
+            [
+              362,
+              864
+            ]
+          ],
+          "bbox": [
+            362,
+            814,
+            932,
+            864
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/8",
+          "block_type": "Text",
+          "html": "<p>I'm glad that you invited me to deliver a wonderful lecture on the beautiful topic i.e. 'life skills'. I will be present but, please let me know the date and timing for the lecture.</p>",
+          "page": 5,
+          "polygon": [
+            [
+              346,
+              866
+            ],
+            [
+              1325,
+              866
+            ],
+            [
+              1325,
+              1212
+            ],
+            [
+              346,
+              1212
+            ]
+          ],
+          "bbox": [
+            346,
+            866,
+            1325,
+            1212
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/9",
+          "block_type": "Text",
+          "html": "<p>I was always wanted to meet the director of the school.<br/>Once again thank you for inviting me.</p>",
+          "page": 5,
+          "polygon": [
+            [
+              360,
+              1252
+            ],
+            [
+              1402,
+              1252
+            ],
+            [
+              1402,
+              1468
+            ],
+            [
+              360,
+              1468
+            ]
+          ],
+          "bbox": [
+            360,
+            1252,
+            1402,
+            1468
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/5/Text/10",
+          "block_type": "Text",
+          "html": "<p>Thank you<br/>(director of<br/>school)</p>",
+          "page": 5,
+          "polygon": [
+            [
+              362,
+              1537
+            ],
+            [
+              657,
+              1537
+            ],
+            [
+              657,
+              1681
+            ],
+            [
+              362,
+              1681
+            ]
+          ],
+          "bbox": [
+            362,
+            1537,
+            657,
+            1681
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/4/SectionHeader/10",
+            "3": "/page/4/SectionHeader/13"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3",
+        "2": "/page/4/SectionHeader/10",
+        "3": "/page/4/SectionHeader/13"
+      },
+      "page": 5
+    }
+  ],
+  "metadata": {
+    "page_stats": [
+      {
+        "page_id": 0,
+        "num_blocks": 27
+      },
+      {
+        "page_id": 1,
+        "num_blocks": 13
+      },
+      {
+        "page_id": 2,
+        "num_blocks": 32
+      },
+      {
+        "page_id": 3,
+        "num_blocks": 7
+      },
+      {
+        "page_id": 4,
+        "num_blocks": 16
+      },
+      {
+        "page_id": 5,
+        "num_blocks": 11
+      }
+    ]
+  }
+}

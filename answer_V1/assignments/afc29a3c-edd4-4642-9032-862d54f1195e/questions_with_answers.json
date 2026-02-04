@@ -1,0 +1,20 @@
+[
+  {
+    "question_number": "1",
+    "question_text": "Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.",
+    "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+    "correct_answer": "BENNETT INCORPORATED Income Statement For the Year Ended December 31, 2025\n\n| Revenues   | $1,400      |\n|------------|--------------|\n| Expenses   | 1,300        |\n| Net income | $100         |"
+  },
+  {
+    "question_number": "2",
+    "question_text": "Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?",
+    "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+    "correct_answer": "BENNETT INCORPORATED Balance Sheet December 31, 2025\n\n| Cash                                       | $270 |\n|--------------------------------------------|-------|\n| Other assets                               | 430   |\n| Total assets                               | 700   |\n| Liabilities                                | 310   |\n| Common stock                               | 160   |\n| Retained Earnings                          | 230   |\n| Total liabilities and stockholders' equity | 700   |"
+  },
+  {
+    "question_number": "3",
+    "question_text": "No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?",
+    "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+    "correct_answer": "BENNETT INCORPORATED Statement of Stockholders' Equity For the Year Ended December 31, 2025\n\n|                 | Common Stock | Retained Earnings |\n|-----------------|--------------|-------------------|\n| Beginning       | $160         | $200              |\n| Add: Net income |              | 100               |\n| Less: Dividends |              | (70)              |\n| Ending          | $160         | $230              |"
+  }
+]

@@ -1,0 +1,782 @@
+{
+  "children": [
+    {
+      "html": "<p>ACCT<br/>GB 1306</p><p>Financial Accounting<br/>Fall 2025</p><img alt=\"NYU Stern logo\" src=\"30a26f2d17ca95672702bf50fb4f0242_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">NYU Stern logo</div></div><h1><p>Quiz #1</p></h1><p>First Name <u>Lora</u> Last Name <u>Moum</u> (Print)</p><p>Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available:</p><table><tbody><tr><td>Beginning retained earnings</td><td>$ 200</td><td>Common stock</td><td>160</td></tr><tr><td>Cash</td><td>270</td><td>Ending retained earnings</td><td>?</td></tr><tr><td>Other assets</td><td>430</td><td>Expenses</td><td>1,300</td></tr><tr><td>Revenues</td><td>1,400</td><td>Liabilities</td><td>310</td></tr><tr><td>Dividends</td><td>70</td><td></td><td></td></tr></tbody></table><h2><p>Required:</p></h2><p>1. Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.</p><h3><p>BENNETT INCORPORATED<br/>Income Statement<br/>For the Year Ended December 31, 2025</p></h3><table><tbody><tr><td>Revenues</td><td>$ 1,400</td></tr><tr><td>Expenses</td><td>$ 1,300</td></tr><tr><td>Net income</td><td>$ 100</td></tr></tbody></table><p>(GO ON TO THE NEXT PAGE)</p>",
+      "bbox": [
+        0,
+        0,
+        1632,
+        2112
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1632,
+          0
+        ],
+        [
+          1632,
+          2112
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "id": "/page/0/Page/0",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/0/Text/0",
+          "block_type": "Text",
+          "html": "<p>ACCT<br/>GB 1306</p>",
+          "page": 0,
+          "polygon": [
+            [
+              354,
+              270
+            ],
+            [
+              481,
+              270
+            ],
+            [
+              481,
+              367
+            ],
+            [
+              354,
+              367
+            ]
+          ],
+          "bbox": [
+            354,
+            270,
+            481,
+            367
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/1",
+          "block_type": "Text",
+          "html": "<p>Financial Accounting<br/>Fall 2025</p>",
+          "page": 0,
+          "polygon": [
+            [
+              636,
+              276
+            ],
+            [
+              977,
+              276
+            ],
+            [
+              977,
+              382
+            ],
+            [
+              636,
+              382
+            ]
+          ],
+          "bbox": [
+            636,
+            276,
+            977,
+            382
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/Picture/2",
+          "block_type": "Picture",
+          "html": "<img alt=\"NYU Stern logo\" src=\"30a26f2d17ca95672702bf50fb4f0242_img.jpg\"/><div class=\"img-description\" style=\"border: 1px solid #ccc; padding: 10px;\"><div class=\"img-alt\">NYU Stern logo</div></div>",
+          "page": 0,
+          "polygon": [
+            [
+              1134,
+              272
+            ],
+            [
+              1263,
+              272
+            ],
+            [
+              1263,
+              411
+            ],
+            [
+              1134,
+              411
+            ]
+          ],
+          "bbox": [
+            1134,
+            272,
+            1263,
+            411
+          ],
+          "section_hierarchy": {},
+          "images": {
+            "30a26f2d17ca95672702bf50fb4f0242_img.jpg": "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"
+          }
+        },
+        {
+          "id": "/page/0/SectionHeader/3",
+          "block_type": "SectionHeader",
+          "html": "<h1><p>Quiz #1</p></h1>",
+          "page": 0,
+          "polygon": [
+            [
+              752,
+              422
+            ],
+            [
+              892,
+              422
+            ],
+            [
+              892,
+              468
+            ],
+            [
+              752,
+              468
+            ]
+          ],
+          "bbox": [
+            752,
+            422,
+            892,
+            468
+          ],
+          "section_hierarchy": {},
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/4",
+          "block_type": "Text",
+          "html": "<p>First Name <u>Lora</u> Last Name <u>Moum</u> (Print)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              288,
+              498
+            ],
+            [
+              1237,
+              498
+            ],
+            [
+              1237,
+              553
+            ],
+            [
+              288,
+              553
+            ]
+          ],
+          "bbox": [
+            288,
+            498,
+            1237,
+            553
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/5",
+          "block_type": "Text",
+          "html": "<p>Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available:</p>",
+          "page": 0,
+          "polygon": [
+            [
+              288,
+              572
+            ],
+            [
+              1325,
+              572
+            ],
+            [
+              1325,
+              639
+            ],
+            [
+              288,
+              639
+            ]
+          ],
+          "bbox": [
+            288,
+            572,
+            1325,
+            639
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/6",
+          "block_type": "Text",
+          "html": "<table><tbody><tr><td>Beginning retained earnings</td><td>$ 200</td><td>Common stock</td><td>160</td></tr><tr><td>Cash</td><td>270</td><td>Ending retained earnings</td><td>?</td></tr><tr><td>Other assets</td><td>430</td><td>Expenses</td><td>1,300</td></tr><tr><td>Revenues</td><td>1,400</td><td>Liabilities</td><td>310</td></tr><tr><td>Dividends</td><td>70</td><td></td><td></td></tr></tbody></table>",
+          "page": 0,
+          "polygon": [
+            [
+              288,
+              652
+            ],
+            [
+              1248,
+              652
+            ],
+            [
+              1248,
+              821
+            ],
+            [
+              288,
+              821
+            ]
+          ],
+          "bbox": [
+            288,
+            652,
+            1248,
+            821
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/SectionHeader/7",
+          "block_type": "SectionHeader",
+          "html": "<h2><p>Required:</p></h2>",
+          "page": 0,
+          "polygon": [
+            [
+              288,
+              906
+            ],
+            [
+              408,
+              906
+            ],
+            [
+              408,
+              935
+            ],
+            [
+              288,
+              935
+            ]
+          ],
+          "bbox": [
+            288,
+            906,
+            408,
+            935
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/ListGroup/8",
+          "block_type": "ListGroup",
+          "html": "<p>1. Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.</p>",
+          "page": 0,
+          "polygon": [
+            [
+              288,
+              937
+            ],
+            [
+              1338,
+              937
+            ],
+            [
+              1338,
+              979
+            ],
+            [
+              288,
+              979
+            ]
+          ],
+          "bbox": [
+            288,
+            937,
+            1338,
+            979
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/SectionHeader/9",
+          "block_type": "SectionHeader",
+          "html": "<h3><p>BENNETT INCORPORATED<br/>Income Statement<br/>For the Year Ended December 31, 2025</p></h3>",
+          "page": 0,
+          "polygon": [
+            [
+              620,
+              1039
+            ],
+            [
+              1057,
+              1039
+            ],
+            [
+              1057,
+              1138
+            ],
+            [
+              620,
+              1138
+            ]
+          ],
+          "bbox": [
+            620,
+            1039,
+            1057,
+            1138
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/10",
+          "block_type": "Text",
+          "html": "<table><tbody><tr><td>Revenues</td><td>$ 1,400</td></tr><tr><td>Expenses</td><td>$ 1,300</td></tr><tr><td>Net income</td><td>$ 100</td></tr></tbody></table>",
+          "page": 0,
+          "polygon": [
+            [
+              448,
+              1163
+            ],
+            [
+              770,
+              1163
+            ],
+            [
+              770,
+              1362
+            ],
+            [
+              448,
+              1362
+            ]
+          ],
+          "bbox": [
+            448,
+            1163,
+            770,
+            1362
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/0/SectionHeader/9"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/Text/11",
+          "block_type": "Text",
+          "html": "<p>(GO ON TO THE NEXT PAGE)</p>",
+          "page": 0,
+          "polygon": [
+            [
+              1068,
+              1782
+            ],
+            [
+              1359,
+              1782
+            ],
+            [
+              1359,
+              1814
+            ],
+            [
+              1068,
+              1814
+            ]
+          ],
+          "bbox": [
+            1068,
+            1782,
+            1359,
+            1814
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/0/SectionHeader/9"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/0/PageFooter/12",
+          "block_type": "PageFooter",
+          "html": "",
+          "page": 0,
+          "polygon": [
+            [
+              768,
+              1886
+            ],
+            [
+              783,
+              1886
+            ],
+            [
+              783,
+              1913
+            ],
+            [
+              768,
+              1913
+            ]
+          ],
+          "bbox": [
+            768,
+            1886,
+            783,
+            1913
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/0/SectionHeader/9"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {},
+      "page": 0
+    },
+    {
+      "html": "<p>2. Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?</p><h3><p>BENNETT INCORPORATED<br/>Balance Sheet<br/>December 31, 2025</p></h3><table><tbody><tr><td>Cash</td><td>$270</td></tr><tr><td>Other assets</td><td>$430</td></tr><tr><td>Total assets</td><td>$700</td></tr><tr><td>Liabilities</td><td>$310</td></tr><tr><td>Common stock</td><td>$160</td></tr><tr><td>Retained Earnings</td><td>$230</td></tr><tr><td>Total liabilities and stockholders' equity</td><td>$700</td></tr></tbody></table><p>3. No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?</p><h3><p>BENNETT INCORPORATED<br/>Statement of Stockholders' Equity<br/>For the Year Ended December 31, 2025</p></h3><table><thead><tr><th></th><th>Common Stock</th><th>Retained Earnings</th></tr></thead><tbody><tr><td>Beginning</td><td>$160</td><td>$200</td></tr><tr><td>Add: Net income</td><td>0</td><td>$100</td></tr><tr><td>Less: Dividends</td><td>0</td><td>$70</td></tr><tr><td>Ending</td><td>$160</td><td>$230</td></tr></tbody></table>",
+      "bbox": [
+        0,
+        0,
+        1632,
+        2112
+      ],
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          1632,
+          0
+        ],
+        [
+          1632,
+          2112
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "id": "/page/1/Page/1",
+      "block_type": "Page",
+      "children": [
+        {
+          "id": "/page/1/ListGroup/0",
+          "block_type": "ListGroup",
+          "html": "<p>2. Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              293,
+              268
+            ],
+            [
+              1352,
+              268
+            ],
+            [
+              1352,
+              363
+            ],
+            [
+              293,
+              363
+            ]
+          ],
+          "bbox": [
+            293,
+            268,
+            1352,
+            363
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/0/SectionHeader/9"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/SectionHeader/1",
+          "block_type": "SectionHeader",
+          "html": "<h3><p>BENNETT INCORPORATED<br/>Balance Sheet<br/>December 31, 2025</p></h3>",
+          "page": 1,
+          "polygon": [
+            [
+              652,
+              407
+            ],
+            [
+              998,
+              407
+            ],
+            [
+              998,
+              521
+            ],
+            [
+              652,
+              521
+            ]
+          ],
+          "bbox": [
+            652,
+            407,
+            998,
+            521
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/0/SectionHeader/9"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/2",
+          "block_type": "Text",
+          "html": "<table><tbody><tr><td>Cash</td><td>$270</td></tr><tr><td>Other assets</td><td>$430</td></tr><tr><td>Total assets</td><td>$700</td></tr><tr><td>Liabilities</td><td>$310</td></tr><tr><td>Common stock</td><td>$160</td></tr><tr><td>Retained Earnings</td><td>$230</td></tr><tr><td>Total liabilities and stockholders' equity</td><td>$700</td></tr></tbody></table>",
+          "page": 1,
+          "polygon": [
+            [
+              290,
+              530
+            ],
+            [
+              812,
+              530
+            ],
+            [
+              812,
+              891
+            ],
+            [
+              290,
+              891
+            ]
+          ],
+          "bbox": [
+            290,
+            530,
+            812,
+            891
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/1/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/ListGroup/3",
+          "block_type": "ListGroup",
+          "html": "<p>3. No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?</p>",
+          "page": 1,
+          "polygon": [
+            [
+              285,
+              1024
+            ],
+            [
+              1328,
+              1024
+            ],
+            [
+              1328,
+              1125
+            ],
+            [
+              285,
+              1125
+            ]
+          ],
+          "bbox": [
+            285,
+            1024,
+            1328,
+            1125
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/1/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/SectionHeader/4",
+          "block_type": "SectionHeader",
+          "html": "<h3><p>BENNETT INCORPORATED<br/>Statement of Stockholders' Equity<br/>For the Year Ended December 31, 2025</p></h3>",
+          "page": 1,
+          "polygon": [
+            [
+              594,
+              1176
+            ],
+            [
+              1033,
+              1176
+            ],
+            [
+              1033,
+              1284
+            ],
+            [
+              594,
+              1284
+            ]
+          ],
+          "bbox": [
+            594,
+            1176,
+            1033,
+            1284
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/1/SectionHeader/1"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/Text/5",
+          "block_type": "Text",
+          "html": "<table><thead><tr><th></th><th>Common Stock</th><th>Retained Earnings</th></tr></thead><tbody><tr><td>Beginning</td><td>$160</td><td>$200</td></tr><tr><td>Add: Net income</td><td>0</td><td>$100</td></tr><tr><td>Less: Dividends</td><td>0</td><td>$70</td></tr><tr><td>Ending</td><td>$160</td><td>$230</td></tr></tbody></table>",
+          "page": 1,
+          "polygon": [
+            [
+              277,
+              1309
+            ],
+            [
+              1196,
+              1309
+            ],
+            [
+              1196,
+              1643
+            ],
+            [
+              277,
+              1643
+            ]
+          ],
+          "bbox": [
+            277,
+            1309,
+            1196,
+            1643
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/1/SectionHeader/4"
+          },
+          "images": {}
+        },
+        {
+          "id": "/page/1/PageFooter/6",
+          "block_type": "PageFooter",
+          "html": "",
+          "page": 1,
+          "polygon": [
+            [
+              755,
+              1875
+            ],
+            [
+              775,
+              1875
+            ],
+            [
+              775,
+              1902
+            ],
+            [
+              755,
+              1902
+            ]
+          ],
+          "bbox": [
+            755,
+            1875,
+            775,
+            1902
+          ],
+          "section_hierarchy": {
+            "1": "/page/0/SectionHeader/3",
+            "2": "/page/0/SectionHeader/7",
+            "3": "/page/1/SectionHeader/4"
+          },
+          "images": {}
+        }
+      ],
+      "section_hierarchy": {
+        "1": "/page/0/SectionHeader/3",
+        "2": "/page/0/SectionHeader/7",
+        "3": "/page/0/SectionHeader/9"
+      },
+      "page": 1
+    }
+  ],
+  "metadata": {
+    "page_stats": [
+      {
+        "page_id": 0,
+        "num_blocks": 13
+      },
+      {
+        "page_id": 1,
+        "num_blocks": 7
+      }
+    ]
+  }
+}

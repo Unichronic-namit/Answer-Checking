@@ -1,0 +1,120 @@
+[
+  {
+    "parent_question": "1",
+    "sub_questions": [
+      {
+        "question_number": "i)",
+        "question_text": "According to paragraph 1, how does the variation in altitude affect the ecosystems of the Himalayas?",
+        "context": "Passage about the Himalayas, focusing on ecosystems and altitude variation.",
+        "correct_answer": "The variation in altitude in the Himalayas creates diverse ecosystems, from snow-covered peaks to forests at lower elevations, allowing for a range of flora and fauna."
+      },
+      {
+        "question_number": "ii)",
+        "question_text": "How does the author describe the relationship between the people of the Himalayas and their environment, as mentioned in paragraph 2?",
+        "context": "Passage about the Himalayas, focusing on human adaptation and environment.",
+        "correct_answer": "The people of the Himalayas have adapted to the difficult environment by practicing terrace farming and depending on livestock, while some have turned to tourism."
+      },
+      {
+        "question_number": "iii)",
+        "question_text": "Read and complete the following sentence suitably. The phrase \u001cterrace farming\u001d in paragraph 2 refers to the agricultural practice of creating steps on the slopes of hills to grow crops. Choose the correct response from the two options to complete the sentence. Terrace farming is essential in the Himalayas because _________.",
+        "context": "Options: (A) it prevents soil erosion and makes arable land available on the steep slopes (B) it allows the cultivation of a wide variety of crops",
+        "correct_answer": "(A) it prevents soil erosion and makes arable land available on the steep slopes."
+      },
+      {
+        "question_number": "iv)",
+        "question_text": "Complete the following with ONE example, with reference to paragraph 3: The monsoon season in the Himalayas brings _________.",
+        "context": "Passage about the Himalayas, focusing on monsoon effects.",
+        "correct_answer": "The monsoon season in the Himalayas brings both the replenishment of rivers and risks like landslides and floods that threaten villages."
+      },
+      {
+        "question_number": "v)",
+        "question_text": "Why does the writer emphasize the importance of the glaciers in paragraph 4?",
+        "context": "Options: (A) They provide a habitat for endangered species. (B) They are a major source of freshwater for the region and beyond. (C) They help control the climate of the region. (D) They are popular tourist attractions.",
+        "correct_answer": "(B) They are a major source of freshwater for the region and beyond."
+      },
+      {
+        "question_number": "vi)",
+        "question_text": "Provide ONE textual evidence with reference to paragraph 4, to support the following: Climate change is seriously affecting the Himalayan glaciers.",
+        "context": "Passage about the Himalayas, focusing on climate change and glaciers.",
+        "correct_answer": "Textual evidence: \"However, climate change poses a serious threat to the glaciers, which are melting at an alarming rate.\""
+      },
+      {
+        "question_number": "vii)",
+        "question_text": "In the line, \u0018The sheer scale of the mountains\u0019 (Paragraph 5), what does the phrase \u0018sheer scale\u0019 suggest about the Himalayas?",
+        "context": "Passage about the Himalayas, focusing on the description of mountains.",
+        "correct_answer": "The phrase 'sheer scale' suggests that the Himalayas are immense and overwhelming in size. The towering peaks and expansive landscapes create a sense of vastness and grandeur, evoking awe and wonder for those who visit or view them from afar."
+      },
+      {
+        "question_number": "viii)",
+        "question_text": "Complete the analogy with ONE word from paragraph 1: snow leopard: fauna :: dense forests: _________",
+        "context": "Options: (A) land (B) climate (C) flora (D) altitude",
+        "correct_answer": "(C) flora"
+      },
+      {
+        "question_number": "ix)",
+        "question_text": "Why is it fair to say that the statement 'the Himalayas are also a spiritual haven' in paragraph 5 uses descriptive language?",
+        "context": "Options: (A) It highlights the cultural significance of the Himalayas. (B) It explains how the Himalayas are a popular adventure destination. (C) It describes the physical challenges of reaching sacred sites. (D) It focuses on the importance of spirituality in the region.",
+        "correct_answer": "(A) It highlights the cultural significance of the Himalayas."
+      },
+      {
+        "question_number": "x)",
+        "question_text": "Assess the potential challenges or benefits of balancing conservation efforts with the needs of the local communities, as suggested in paragraph 4.",
+        "context": "Passage about the Himalayas, focusing on conservation and local communities.",
+        "correct_answer": "One benefit of balancing conservation efforts with the needs of local communities is the protection of glaciers while ensuring water access. A challenge could be managing tourism and development without further damaging the environment."
+      }
+    ]
+  },
+  {
+    "parent_question": "2",
+    "sub_questions": [
+      {
+        "question_number": "i)",
+        "question_text": "Complete the following suitably. In the introduction, the researcher links global literacy rates with educational policy to highlight _________.",
+        "context": "Passage about global literacy rates and educational policy.",
+        "correct_answer": "The impact of educational policy on reducing regional disparities in literacy rates."
+      },
+      {
+        "question_number": "ii)",
+        "question_text": "What would the following be classified as? To explore the factors contributing to literacy rate disparities between developed and developing countries.",
+        "context": "Options: (A) Research outcome (B) Secondary objective (C) Method of analysis (D) Primary objective",
+        "correct_answer": "(D) Primary objective"
+      },
+      {
+        "question_number": "iii)",
+        "question_text": "Give two points to support why gender disparity was included as a focus in the study on literacy rates.",
+        "context": "Passage about global literacy rates, focusing on gender disparity.",
+        "correct_answer": "Two points to support why gender disparity was included as a focus in the study on literacy rates: 1. Females, particularly in developing countries, have lower literacy rates due to cultural norms and limited access to education, which contributes to overall lower literacy rates. 2. Closing the gender literacy gap is essential for achieving higher literacy rates and social equity in these regions."
+      },
+      {
+        "question_number": "iv)",
+        "question_text": "Paragraph 3 includes words \u0013 \u0018poverty\u001d and \u0018social inequality.\u001d Classify the following sentences as \u0018poverty\u001d or \u0018social inequality\u001d: Sentence 1: Lack of funds to build schools in rural areas affects literacy rates. Sentence 2: Girls in developing countries are often denied education due to cultural norms.",
+        "context": "Passage about global literacy rates, focusing on poverty and social inequality.",
+        "correct_answer": "Sentence 1: Poverty Sentence 2: Social inequality"
+      },
+      {
+        "question_number": "v)",
+        "question_text": "Read the following: Ravi lives in a rural area in a developing country, where the literacy rate is 60%. His sister, Priya, faces additional barriers due to gender disparity, as only 70% of females in their country are literate. Select the option that identifies the correct factors affecting Ravi and Priya\u0019s literacy rates.",
+        "context": "Options: (A) Geographic disparity and gender disparity (B) Poverty and access to technology (C) Urbanization and economic development (D) Government investment and cultural norms",
+        "correct_answer": "(A) Geographic disparity and gender disparity"
+      },
+      {
+        "question_number": "vi)",
+        "question_text": "Although rural and urban areas both show significant differences in literacy rates, why is the literacy rate in rural areas much lower?",
+        "context": "Passage about global literacy rates, focusing on rural and urban disparities.",
+        "correct_answer": "The literacy rate in rural areas is much lower due to limited access to schools, lack of infrastructure, and poverty, which disproportionately affects education in these regions."
+      },
+      {
+        "question_number": "vii)",
+        "question_text": "Analyse how targeted interventions in rural areas and among females can significantly improve literacy rates in developing regions.",
+        "context": "Passage about global literacy rates, focusing on interventions and improvements.",
+        "correct_answer": "Targeted interventions such as building more schools in rural areas, providing scholarships for girls, and improving teacher training can significantly raise literacy rates. By addressing geographic and gender disparities, developing regions can close the gap with developed countries."
+      },
+      {
+        "question_number": "viii)",
+        "question_text": "What is the ultimate goal for stakeholders, based on the insights from the study?",
+        "context": "Options: (A) Increase government spending on technology (B) Close the literacy gap between developed and developing countries (C) Promote literacy only in urban areas (D) Focus on higher education programs exclusively",
+        "correct_answer": "(B) Close the literacy gap between developed and developing countries"
+      }
+    ]
+  }
+]

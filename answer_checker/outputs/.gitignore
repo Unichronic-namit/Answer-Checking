@@ -1,0 +1,8 @@
+# Ignore all JSON output files
+*.json
+
+# Ignore all files in this directory
+*
+
+# But don't ignore this file
+!.gitignore

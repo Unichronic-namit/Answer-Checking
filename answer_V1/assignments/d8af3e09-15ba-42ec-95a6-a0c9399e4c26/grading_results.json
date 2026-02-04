@@ -1,0 +1,103 @@
+{
+  "assignment_id": "d8af3e09-15ba-42ec-95a6-a0c9399e4c26",
+  "graded_at": "2026-01-02T16:44:57.623648",
+  "class_statistics": {
+    "total_students": 1,
+    "graded_students": 1,
+    "failed_students": 0,
+    "average_percentage": 97.5,
+    "median_percentage": 97.5,
+    "highest_score": {
+      "student": "Samay Sabharval",
+      "percentage": 97.5
+    },
+    "lowest_score": {
+      "student": "Samay Sabharval",
+      "percentage": 97.5
+    },
+    "grade_distribution": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "F": 0
+    }
+  },
+  "student_results": [
+    {
+      "student_name": "Samay Sabharval",
+      "first_name": "Samay",
+      "last_name": "Sabharval",
+      "grading_report": {
+        "student_info": {
+          "student_name": "Samay Sabharval",
+          "first_name": "Samay",
+          "last_name": "Sabharval"
+        },
+        "graded_questions": [
+          {
+            "question_number": "1",
+            "question_text": "Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.",
+            "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+            "correct_answer": "BENNETT INCORPORATED Income Statement For the Year Ended December 31, 2025\n\n| Revenues   | $1,400      |\n|------------|--------------|\n| Expenses   | 1,300        |\n| Net income | $100         |",
+            "student_answer": "### BENNETT INCORPORATED Income Statement For the Year Ended December 31, 2025\n\n| Revenues   | $ 1,400 |\n|------------|----------|\n| Expenses   | $ 1,300 |\n| Net income | $ 100   |",
+            "score": 3,
+            "max_points": 3,
+            "percentage": 100,
+            "feedback": "The student's answer is completely correct. They have accurately listed the revenues, expenses, and net income, matching the correct answer. The formatting of the income statement is clear and follows the standard presentation format. All required components are included, and the calculations are correct.",
+            "strengths": [
+              "Accurate calculation of net income.",
+              "Correctly listed revenues and expenses.",
+              "Proper formatting and presentation of the income statement."
+            ],
+            "improvements": []
+          },
+          {
+            "question_number": "2",
+            "question_text": "Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?",
+            "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+            "correct_answer": "BENNETT INCORPORATED Balance Sheet December 31, 2025\n\n| Cash                                       | $270 |\n|--------------------------------------------|-------|\n| Other assets                               | 430   |\n| Total assets                               | 700   |\n| Liabilities                                | 310   |\n| Common stock                               | 160   |\n| Retained Earnings                          | 230   |\n| Total liabilities and stockholders' equity | 700   |",
+            "student_answer": "### BENNETT INCORPORATED Balance Sheet December 31, 2025\n\n| Cash                                       | $270 |\n|--------------------------------------------|-------|\n| Other assets                               | $480 |\n| Total assets                               | $700 |\n| Liabilities                                | $310 |\n| Common stock                               | $160 |\n| Retained Earnings                          | $230 |\n| Total liabilities and stockholders' equity | $700 |\n\n$$RE_B + NI - Div = RE_E$$\n$$200 + 100 - 70 = $230$$\n\nBalance of Retained Earnings:\n\n$$RE_B + NI - Div = RE_E$$\n$$200 + 100 - 70 = $230$$\n\n∴ Balance of RE end  \nDecember 31, 2025 is $230",
+            "score": 0.75,
+            "max_points": 1,
+            "percentage": 75,
+            "feedback": "The student provided a mostly correct answer with a minor error in the balance sheet. The calculation for retained earnings is accurate and correctly presented, showing a clear understanding of the formula and its application. However, there is a discrepancy in the 'Other assets' value, which should be $430 instead of $480. This error affects the accuracy of the balance sheet, although the total assets and liabilities plus equity are correctly balanced at $700. The formatting of the balance sheet and the methodology for calculating retained earnings are well done.",
+            "strengths": [
+              "Correct calculation and presentation of retained earnings.",
+              "Proper formatting of the balance sheet.",
+              "Accurate balancing of total assets with total liabilities and stockholders' equity."
+            ],
+            "improvements": [
+              "Ensure accuracy in the individual asset values, specifically 'Other assets', to avoid discrepancies."
+            ]
+          },
+          {
+            "question_number": "3",
+            "question_text": "No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?",
+            "context": "Bennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available: Beginning retained earnings $200, Common stock 160, Cash 270, Other assets 430, Revenues 1,400, Dividends 70, Expenses 1,300, Liabilities 310",
+            "correct_answer": "BENNETT INCORPORATED Statement of Stockholders' Equity For the Year Ended December 31, 2025\n\n|                 | Common Stock | Retained Earnings |\n|-----------------|--------------|-------------------|\n| Beginning       | $160         | $200              |\n| Add: Net income |              | 100               |\n| Less: Dividends |              | (70)              |\n| Ending          | $160         | $230              |",
+            "student_answer": "### BENNETT INCORPORATED Statement of Stockholders' Equity For the Year Ended December 31, 2025\n\n|                 | Common Stock | Retained Earnings |\n|-----------------|--------------|-------------------|\n| Beginning       | $160        | $200             |\n| Add: Net income | $0          | $100             |\n| Less: Dividends | $0          | $70              |\n| Ending          | $160        | $230             |",
+            "score": 6,
+            "max_points": 6,
+            "percentage": 100,
+            "feedback": "The student's answer is complete and correct. All values for the statement of Stockholders' Equity are accurately calculated and presented. The student correctly identified the beginning balances, calculated the net income, subtracted the dividends, and arrived at the correct ending balance for retained earnings. The formatting of the table is clear and matches the expected structure.",
+            "strengths": [
+              "Accurate calculation of net income and retained earnings.",
+              "Correct presentation of the statement of Stockholders' Equity.",
+              "Proper formatting and organization of the table."
+            ],
+            "improvements": []
+          }
+        ],
+        "summary": {
+          "total_questions": 3,
+          "total_score": 9.75,
+          "total_marks": 10,
+          "percentage": 97.5,
+          "grade": "A"
+        }
+      },
+      "student_markdown": "\n\nACCT  \nGB 1306\n\nFinancial Accounting  \nFall 2025\n\n![NYU Stern logo](30a26f2d17ca95672702bf50fb4f0242_img.jpg)\n\nNYU Stern logo\n\n# Quiz #1\n\nFirst Name SAMAY Last Name SABHARVAL (Print)\n\nBennett Incorporated was organized four years ago. At the end of 2025, the following financial data are available:\n\n| Beginning retained earnings | \\$ 200 | Common stock             | 160   |\n|-----------------------------|--------|--------------------------|-------|\n| Cash                        | 270    | Ending retained earnings | ?     |\n| Other assets                | 430    | Expenses                 | 1,300 |\n| Revenues                    | 1,400  | Liabilities              | 310   |\n| Dividends                   | 70     |                          |       |\n\n## **Required:**\n\n1. Prepare an income statement for Bennett Incorporated for the year ended December 31, 2025.\n\n### BENNETT INCORPORATED Income Statement For the Year Ended December 31, 2025\n\n| Revenues   | \\$ 1,400 |\n|------------|----------|\n| Expenses   | \\$ 1,300 |\n| Net income | \\$ 100   |\n\n(GO ON TO THE NEXT PAGE)\n\n2. Prepare a balance sheet for Bennett Incorporated for the year ended December 31, 2025. What is the balance of retained earnings for the year ended December 31, 2025?\n\n### BENNETT INCORPORATED Balance Sheet December 31, 2025\n\n| Cash                                       | \\$270 |\n|--------------------------------------------|-------|\n| Other assets                               | \\$480 |\n| Total assets                               | \\$700 |\n| Liabilities                                | \\$310 |\n| Common stock                               | \\$160 |\n| Retained Earnings                          | \\$230 |\n| Total liabilities and stockholders' equity | \\$700 |\n\n$$RE_B + NI - Div = RE_E$$\n$$200 + 100 - 70 = \\$230$$\n\nBalance of Retained Earnings:\n\n$$RE_B + NI - Div = RE_E$$\n$$200 + 100 - 70 = \\$230$$\n\n∴ Balance of RE end  \nDecember 31, 2025 is \\$230\n\n3. No common stock is issued during 2025. Prepare a statement of Stockholders' Equity for Othmer Enterprises. What was the balance of retained earnings for the year ended December 31, 2025?\n\n### BENNETT INCORPORATED Statement of Stockholders' Equity For the Year Ended December 31, 2025\n\n|                 | Common Stock | Retained Earnings |\n|-----------------|--------------|-------------------|\n| Beginning       | \\$160        | \\$200             |\n| Add: Net income | \\$0          | \\$100             |\n| Less: Dividends | \\$0          | \\$70              |\n| Ending          | \\$160        | \\$230             |"
+    }
+  ]
+}
