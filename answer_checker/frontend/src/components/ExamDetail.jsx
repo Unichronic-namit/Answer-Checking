@@ -1,790 +1,565 @@
-import { useState } from 'react';
-import AnswerAnalysis from './AnswerAnalysis';
+import { useState, useRef, useEffect } from 'react';
+import { Document, Page, pdfjs } from 'react-pdf';
+import { answerAPI } from '../api';
 
-function ExamDetail({ exam, onBack }) {
-  const [currentTab, setCurrentTab] = useState('answer-key'); // 'answer-key' or 'grading-results'
-  const [isEditMarksOpen, setIsEditMarksOpen] = useState(false);
-  const [answerKeyWithMarks, setAnswerKeyWithMarks] = useState(exam.answerKey);
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-  const [uploadedAnswers, setUploadedAnswers] = useState([
-    {
-      id: 1,
-      studentName: 'Jangid Kumkum',
-      uploadedAt: 'Jan 20, 2026 8:57 PM',
-      status: 'Uploaded',
-      fileName: 'Jangid Kumkum-3-8.pdf',
-      gradingStatus: 'Graded',
-      score: '10/36',
-      percentage: 27.78
-    }
-  ]);
+const API_BASE = 'http://localhost:5000';
+const DEFAULT_MARKS = 2;
 
-  // Mock grading results for testing
-  const [gradingResults, setGradingResults] = useState({
-    1: {
-      grading_results: {
-        "Q1": {
-          total_marks_obtained: 10,
-          total_marks_possible: 20,
-          sub_questions: {
-            "i": {
-              marks_obtained: 1,
-              total_marks: 2,
-              strength: "The student mentioned that the range in altitude of the Himalayas results in a rich variety of flora & fauna.",
-              weakness: "The student's response did not fully grasp the influence of altitude on the creation of diverse ecosystems from snow-covered peaks to forests at lower levels.",
-              improvement: "Include the idea that altitude variation contributes to diverse ecosystems."
-            },
-            "ii": {
-              marks_obtained: 1,
-              total_marks: 2,
-              strength: "The student rightly noted that local people have adapted to the harsh climate of the Himalayas.",
-              weakness: "The student's response fell short because it did not mention how people have adapted, such as practicing terrace farming and relying on livestock or tourism.",
-              improvement: "The answer would be more complete with the mention of the ways people have adapted to the environment."
-            },
-            "iii": {
-              marks_obtained: 2,
-              total_marks: 2,
-              strength: "The response is correct, emphasizing the role of terracing in preventing soil erosion and making arable land available on steep slopes.",
-              weakness: "No weakness identified.",
-              improvement: "No improvement needed. Answer is complete and accurate."
-            },
-            "iv": {
-              marks_obtained: 1,
-              total_marks: 2,
-              strength: "Student correctly identified that monsoons bring devastating effects to villages.",
-              weakness: "The answer is incomplete - only mentions the negative aspect, missing the positive aspect of river replenishment.",
-              improvement: "Include both positive and negative impacts: replenishment of rivers AND risks like landslides and floods."
-            },
-            "v": {
-              marks_obtained: 2,
-              total_marks: 2,
-              strength: "Correctly identified that glaciers are a major source of freshwater for the region and beyond.",
-              weakness: "No weakness identified.",
-              improvement: "No improvement needed. Answer is complete and accurate."
-            },
-            "vi": {
-              marks_obtained: 2,
-              total_marks: 2,
-              strength: "Provided accurate textual evidence about glaciers melting at an alarming rate due to climate change.",
-              weakness: "No weakness identified.",
-              improvement: "No improvement needed. Answer is complete and accurate."
-            },
-            "vii": {
-              marks_obtained: 0,
-              total_marks: 2,
-              strength: "Attempted to explain the phrase.",
-              weakness: "Oversimplified the meaning - 'sheer scale' refers to immense size and vastness, not just beauty.",
-              improvement: "Explain that 'sheer scale' suggests the Himalayas are immense and overwhelming in size, creating a sense of vastness and grandeur."
-            },
-            "viii": {
-              marks_obtained: 0,
-              total_marks: 2,
-              strength: "Attempted to complete the analogy.",
-              weakness: "Incorrect answer - should be 'flora' not 'Land'.",
-              improvement: "The correct answer is (C) flora, as it completes the parallel structure: fauna relates to animals while flora relates to plants."
-            },
-            "ix": {
-              marks_obtained: 0,
-              total_marks: 2,
-              strength: "Recognized the importance of spirituality in the region.",
-              weakness: "Selected wrong option - the correct answer is (A) which highlights cultural significance, not just spirituality focus.",
-              improvement: "Choose option (A) as descriptive language highlights the cultural significance of the Himalayas."
-            },
-            "x": {
-              marks_obtained: 1,
-              total_marks: 2,
-              strength: "Identified challenges like glacier melting and need for community coordination.",
-              weakness: "Answer addresses challenges but misses the benefit aspect - protection of glaciers while ensuring water access.",
-              improvement: "Include both aspects: benefits (glacier protection with water access) AND challenges (managing development without environmental damage)."
-            }
-          }
-        },
-        "Q2": {
-          total_marks_obtained: 0,
-          total_marks_possible: 16,
-          sub_questions: {
-            "i": {
-              marks_obtained: 0,
-              total_marks: 2,
-              strength: "Recognized the connection between policy and literacy but did not expand further.",
-              weakness: "Did not identify the specific impact of educational policy on reducing regional disparities in literacy rates.",
-              improvement: "Include specific connection between educational policy's influence on reducing regional disparities in literacy rates."
-            }
-          }
-        }
-      },
-      summary: {
-        total_marks_obtained: 10,
-        total_marks_possible: 36,
-        percentage: 27.78
-      }
+function addDefaultMarks(answerKey) {
+  const result = JSON.parse(JSON.stringify(answerKey));
+  const key = result.answer_key || result;
+  Object.keys(key).forEach((qNum) => {
+    const q = key[qNum];
+    if (q.sub_questions) {
+      Object.keys(q.sub_questions).forEach((sub) => {
+        q.sub_questions[sub].marks = q.sub_questions[sub].marks ?? DEFAULT_MARKS;
+        q.sub_questions[sub].total_marks = q.sub_questions[sub].total_marks ?? DEFAULT_MARKS;
+      });
     }
   });
+  return result;
+}
 
-  const [studentAnswers, setStudentAnswers] = useState({
-    1: {
-      "Q1": {
-        "main_answer": "",
-        "sub_questions": {
-          "i": {
-            "answer": "Variation of ecosystem of the Himalayas affects in climate change and habitats, helps in rich variety of flora & fauna also rare species like snow leopard and red panda.",
-            "source": "marker"
-          },
-          "ii": {
-            "answer": "People have adapted Himalaya's rugged terrain and harsh climate conditions.",
-            "source": "both"
-          },
-          "iii": {
-            "answer": "(A) It prevents soil erosion & makes arable land available on the steep slopes.",
-            "source": "both"
-          },
-          "iv": {
-            "answer": "The monsoon season in the Himalayas brings devastating villages.",
-            "source": "both"
-          },
-          "v": {
-            "answer": "(B) They are a major source of freshwater for the region and beyond.",
-            "source": "marker"
-          },
-          "vi": {
-            "answer": "Climate change poses a serious threat to the glaciers, which are melting at an alarming rate.",
-            "source": "gpt4"
-          },
-          "vii": {
-            "answer": "Sheer scale refers to beauty of Himalayas.",
-            "source": "gpt4"
-          },
-          "viii": {
-            "answer": "(A) Land.",
-            "source": "both"
-          },
-          "ix": {
-            "answer": "(D) It focuses on the importance of spirituality in the region.",
-            "source": "marker"
-          },
-          "x": {
-            "answer": "(i) Himalayas leads to serious threats such as melting of the glaciers at alarming rate. (ii) Due to this, damage in infrastructure, devastating villages occurs so, it needs the co-ordination of local communities.",
-            "source": "marker"
-          }
-        }
-      },
-      "Q2": {
-        "main_answer": "",
-        "sub_questions": {
-          "i": {
-            "answer": "In the introduction, the researcher links literacy rates with educational policy to highlight Global average.",
-            "source": "marker"
-          }
-        }
-      }
-    }
-  }); // Store student answers by student ID
-  const [isUploading, setIsUploading] = useState(false);
-  const [isGrading, setIsGrading] = useState(false);
+function buildQuestionFormat(answerKey) {
+  let format = answerKey.question_format;
+  if (!format && answerKey.answer_key) {
+    format = Object.entries(answerKey.answer_key)
+      .map(([qNum, q]) => {
+        const subs = q.sub_questions ? Object.keys(q.sub_questions).map((s) => s + ')').join(' ') : '';
+        return `Q.${qNum.slice(1)} ${subs}`.trim();
+      })
+      .join('; ');
+  }
+  return format || '';
+}
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setIsUploading(true);
-      // Simulate upload
-      setTimeout(() => {
-        const newAnswer = {
-          id: uploadedAnswers.length + 1,
-          studentName: file.name.replace('.pdf', ''),
-          uploadedAt: new Date().toLocaleString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-            hour: 'numeric',
-            minute: 'numeric'
-          }),
-          status: 'Uploaded',
-          fileName: file.name,
-          gradingStatus: 'Not Graded',
-          score: null
-        };
-        setUploadedAnswers([newAnswer, ...uploadedAnswers]);
-        setIsUploading(false);
-      }, 1000);
-    }
+function decodeHtmlEntities(text) {
+  if (!text || typeof text !== 'string') return text || '';
+  const el = document.createElement('textarea');
+  el.innerHTML = text;
+  return el.value;
+}
+
+/** Get student answer - handles both flat (Q1.i) and nested (Q1.sub_questions.i) formats */
+function getStudentAnswer(mappedAnswers, qNum, sub) {
+  if (!mappedAnswers) return null;
+  const nested = mappedAnswers[qNum]?.sub_questions?.[sub];
+  if (nested) return nested;
+  const flat = mappedAnswers[`${qNum}.${sub}`];
+  return flat || null;
+}
+
+function MarksBadge({ obtained, total }) {
+  const pct = total > 0 ? (obtained / total) * 100 : 0;
+  const variant = pct >= 100 ? 'full' : pct > 0 ? 'partial' : 'zero';
+  const styles = {
+    full: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    partial: 'bg-amber-100 text-amber-800 border-amber-200',
+    zero: 'bg-red-50 text-red-700 border-red-200',
   };
-
-  const handleStartGrading = async (student) => {
-    setIsGrading(true);
-
-    try {
-      // First, we need the student's answers
-      // In real implementation, this would come from the uploaded file processing
-      // For now, we'll use the existing student answer JSON
-      const studentAnswersResponse = await fetch('http://localhost:5000/outputs/Jangid Kumkum-3-8_20260120_205754.json');
-      const studentAnswerData = await studentAnswersResponse.json();
-
-      // Call grading endpoint
-      const response = await fetch('http://localhost:5000/grade-student-answer', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          answer_key_with_marks: answerKeyWithMarks,
-          student_answers: studentAnswerData.mapped_answers,
-          student_name: student.studentName
-        })
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-
-        // Update grading results
-        setGradingResults(prev => ({
-          ...prev,
-          [student.id]: result
-        }));
-
-        // Store student answers for display
-        setStudentAnswers(prev => ({
-          ...prev,
-          [student.id]: studentAnswerData.mapped_answers
-        }));
-
-        // Update student status
-        setUploadedAnswers(prev => prev.map(s =>
-          s.id === student.id
-            ? {
-                ...s,
-                gradingStatus: 'Graded',
-                score: `${result.summary.total_marks_obtained}/${result.summary.total_marks_possible}`,
-                percentage: result.summary.percentage
-              }
-            : s
-        ));
-
-        alert(`Grading completed! Score: ${result.summary.total_marks_obtained}/${result.summary.total_marks_possible} (${result.summary.percentage}%)`);
-      } else {
-        alert('Grading failed. Please try again.');
-      }
-    } catch (error) {
-      console.error('Grading error:', error);
-      alert('Error during grading: ' + error.message);
-    } finally {
-      setIsGrading(false);
-    }
-  };
-
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'Graded':
-        return 'bg-green-100 text-green-700';
-      case 'Uploaded':
-        return 'bg-blue-100 text-blue-700';
-      case 'Processing':
-        return 'bg-yellow-100 text-yellow-700';
-      default:
-        return 'bg-gray-100 text-gray-600';
-    }
-  };
-
   return (
-    <div className="flex h-screen bg-gray-50 font-sans">
-      {/* Sidebar */}
-      <div className="w-56 bg-white border-r border-gray-200 flex flex-col">
-        {/* User Profile */}
-        <div className="p-4 bg-gray-100">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-500 rounded flex items-center justify-center text-white font-semibold">
-              GD
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-gray-800">Gopal Dose</p>
-              <p className="text-xs text-gray-600">School Admin</p>
-            </div>
-          </div>
-        </div>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border ${styles[variant]}`}>
+      {obtained}/{total}
+    </span>
+  );
+}
 
-        {/* Navigation */}
-        <nav className="flex-1 py-4">
-          <div className="px-3 mb-4">
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors">
-              <span className="text-sm">🏠</span>
-              <span className="text-sm">Home</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-400 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">🔍</span>
-              <div className="flex-1 flex items-center justify-between">
-                <span className="text-sm">Search</span>
-                <span className="text-xs text-gray-400">Coming soon</span>
-              </div>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-400 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">✨</span>
-              <div className="flex-1 flex items-center justify-between">
-                <span className="text-sm">Notion AI</span>
-                <span className="text-xs text-gray-400">Coming soon</span>
-              </div>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-400 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">📥</span>
-              <div className="flex-1 flex items-center justify-between">
-                <span className="text-sm">Inbox</span>
-                <span className="text-xs text-gray-400">Coming soon</span>
-              </div>
-            </button>
-          </div>
-
-          <div className="px-3">
-            <p className="text-xs font-semibold text-gray-500 mb-2 px-3">Teamspaces</p>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors">
-              <span className="text-sm">ℹ️</span>
-              <span className="text-sm">School Info</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">👨‍🏫</span>
-              <span className="text-sm">Teachers</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">👨‍🎓</span>
-              <span className="text-sm">Students</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">📚</span>
-              <span className="text-sm">Subjects</span>
-            </button>
-            <button
-              onClick={onBack}
-              className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">📝</span>
-              <span className="text-sm font-medium">Exams</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">📊</span>
-              <span className="text-sm">Results</span>
-            </button>
-            <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors mt-1">
-              <span className="text-sm">📅</span>
-              <span className="text-sm">Calendar</span>
-            </button>
-          </div>
-        </nav>
-
-        {/* Settings & Logout */}
-        <div className="border-t border-gray-200 p-3">
-          <button className="w-full flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded transition-colors">
-            <span className="text-sm">⚙️</span>
-            <span className="text-sm">Settings</span>
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 text-red-600 hover:bg-red-50 rounded transition-colors mt-1">
-            <span className="text-sm">🚪</span>
-            <span className="text-sm">Logout</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Breadcrumb */}
-        <div className="px-8 py-3 bg-white border-b border-gray-200">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <span>📊</span>
-            <span>Dashboard</span>
-            <span>/</span>
-            <button onClick={onBack} className="hover:text-gray-900">📝 Exams</button>
-            <span>/</span>
-            <span className="text-gray-900">{exam.name}</span>
-          </div>
-        </div>
-
-        {/* Header */}
-        <div className="px-8 py-6 bg-white border-b border-gray-200">
-          <div className="flex items-start justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-gray-800 mb-2">{exam.name}</h2>
-              <div className="flex items-center gap-4 text-sm text-gray-600">
-                <span>Created: {exam.created}</span>
-                <span>•</span>
-                <span className="inline-flex px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
-                  {exam.status}
-                </span>
-                <span>•</span>
-                <span>{uploadedAnswers.length} students submitted</span>
-              </div>
-            </div>
-
-            {/* Upload Button */}
-            <div className="border-2 border-dashed border-gray-300 rounded-lg px-6 py-3 hover:border-blue-400 transition-colors cursor-pointer bg-gray-50">
-              <input
-                type="file"
-                accept=".pdf"
-                onChange={handleFileUpload}
-                className="hidden"
-                id="student-answer-upload"
-                disabled={isUploading}
-              />
-              <label htmlFor="student-answer-upload" className="cursor-pointer flex items-center gap-2">
-                <span className="text-2xl">📤</span>
-                <div className="text-left">
-                  <p className="text-sm text-gray-800 font-medium">
-                    {isUploading ? 'Uploading...' : 'Upload Student Answer'}
-                  </p>
-                  <p className="text-xs text-gray-500">PDF files only</p>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        {/* Tab Navigation */}
-        <div className="px-8 bg-white border-b border-gray-200">
-          <div className="flex gap-6">
-            <button
-              onClick={() => setCurrentTab('answer-key')}
-              className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
-                currentTab === 'answer-key'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Answer Key
-            </button>
-            <button
-              onClick={() => setCurrentTab('grading-results')}
-              className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
-                currentTab === 'grading-results'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Grading Results ({uploadedAnswers.length})
-            </button>
-            <button
-              onClick={() => setCurrentTab('answer-analysis')}
-              className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
-                currentTab === 'answer-analysis'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Answer Analysis
-            </button>
-          </div>
-        </div>
-
-        {/* Tab Content */}
-        {currentTab === 'answer-key' && exam.hasAnswerKey && exam.answerKey && (
-          <div className="flex-1 overflow-auto px-8 py-6 bg-gray-50">
-            {/* Edit Marks Button */}
-            <div className="mb-4">
-              <button
-                onClick={() => setIsEditMarksOpen(true)}
-                className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium"
-              >
-                Edit Marks
-              </button>
-            </div>
-
-            <div className="space-y-4">
-              {answerKeyWithMarks.answer_key && Object.entries(answerKeyWithMarks.answer_key).map(([questionNum, questionData]) => (
-                <div key={questionNum} className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
-                  <div className="mb-4">
-                    <span className="inline-flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full text-base font-bold mr-3">
-                      {questionNum}
-                    </span>
-                    <span className="text-base font-semibold text-gray-800">{questionData.question_text}</span>
-                  </div>
-
-                  {questionData.main_answer && (
-                    <div className="mb-4 ml-12 bg-green-50 rounded-lg p-4 border border-green-200">
-                      <p className="text-sm font-semibold text-green-700 mb-2">Main Answer:</p>
-                      <p className="text-sm text-gray-800">{questionData.main_answer}</p>
-                    </div>
-                  )}
-
-                  {questionData.sub_questions && Object.keys(questionData.sub_questions).length > 0 && (
-                    <div className="ml-12 space-y-3">
-                      {Object.entries(questionData.sub_questions).map(([subNum, subData]) => (
-                        <div key={subNum} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                          <div className="flex items-start justify-between gap-3 mb-3">
-                            <div className="flex items-start gap-3 flex-1">
-                              <span className="inline-flex items-center justify-center min-w-7 h-7 bg-blue-100 text-blue-700 rounded-md text-sm font-bold">
-                                {subNum}
-                              </span>
-                              <p className="text-sm text-gray-800 flex-1 font-medium">{subData.question_text}</p>
-                            </div>
-                            {subData.marks && (
-                              <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-semibold">
-                                {subData.marks} marks
-                              </span>
-                            )}
-                          </div>
-                          <div className="ml-10 bg-green-50 rounded-lg p-3 border border-green-200">
-                            <p className="text-xs font-semibold text-green-700 mb-1">Answer:</p>
-                            <p className="text-sm text-gray-800">{subData.answer}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {currentTab === 'grading-results' && (
-          <div className="flex-1 overflow-auto px-8 py-6 bg-gray-50">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Student Submissions</h3>
-
-            <div className="space-y-4">
-              {uploadedAnswers.map((student) => (
-                <div key={student.id} className="bg-white rounded-lg p-6 border border-gray-200 shadow-sm">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
-                        {student.studentName.split(' ').map(n => n[0]).join('')}
-                      </div>
-                      <div>
-                        <h4 className="text-base font-semibold text-gray-800">{student.studentName}</h4>
-                        <p className="text-sm text-gray-600">Uploaded: {student.uploadedAt}</p>
-                        <p className="text-sm text-gray-600">File: {student.fileName}</p>
-                        <div className="flex items-center gap-2 mt-2">
-                          <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(student.gradingStatus)}`}>
-                            {student.gradingStatus}
-                          </span>
-                          {student.score && (
-                            <span className="text-sm font-semibold text-gray-800">
-                              Score: {student.score} ({student.percentage}%)
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    {student.gradingStatus === 'Not Graded' && (
-                      <button
-                        onClick={() => handleStartGrading(student)}
-                        disabled={isGrading}
-                        className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-sm font-medium disabled:bg-gray-400 disabled:cursor-not-allowed"
-                      >
-                        {isGrading ? 'Grading...' : 'Start Grading'}
-                      </button>
-                    )}
-
-                    {student.gradingStatus === 'Graded' && (
-                      <button
-                        onClick={() => {
-                          const result = gradingResults[student.id];
-                          if (result) {
-                            alert(JSON.stringify(result, null, 2));
-                          }
-                        }}
-                        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium"
-                      >
-                        View Details
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Show Grading Results */}
-                  {gradingResults[student.id] && (
-                    <div className="mt-4 border-t border-gray-200 pt-4">
-                      <h5 className="text-sm font-semibold text-gray-800 mb-3">Grading Results:</h5>
-                      <div className="space-y-3">
-                        {Object.entries(gradingResults[student.id].grading_results).map(([qNum, qResult]) => (
-                          <div key={qNum} className="bg-gray-50 rounded-lg p-4">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="font-semibold text-gray-800">{qNum}</span>
-                              <span className="text-sm font-semibold text-gray-800">
-                                {qResult.total_marks_obtained}/{qResult.total_marks_possible} marks
-                              </span>
-                            </div>
-                            <div className="space-y-4 ml-4">
-                              {Object.entries(qResult.sub_questions).map(([subNum, subResult]) => {
-                                // Get question text from answer key
-                                const questionText = answerKeyWithMarks?.answer_key?.[qNum]?.sub_questions?.[subNum]?.question_text || '';
-                                // Get model answer from answer key
-                                const modelAnswer = answerKeyWithMarks?.answer_key?.[qNum]?.sub_questions?.[subNum]?.answer || 'Model answer not available';
-                                // Get student's answer
-                                const studentAnswer = studentAnswers[student.id]?.[qNum]?.sub_questions?.[subNum]?.answer || 'No answer provided';
-
-                                return (
-                                  <div key={subNum} className="border border-gray-200 rounded-lg p-3 bg-white">
-                                    <div className="flex items-start gap-2 mb-2">
-                                      <span className="font-semibold text-gray-700 mt-0.5">{subNum})</span>
-                                      <div className="flex-1">
-                                        <div className="flex items-center justify-between mb-2">
-                                          <span className="text-sm font-semibold text-gray-800">Question:</span>
-                                          <span className="text-sm font-semibold text-gray-700">
-                                            {subResult.marks_obtained}/{subResult.total_marks} marks
-                                          </span>
-                                        </div>
-                                        <p className="text-sm text-gray-700 mb-3 bg-blue-50 p-2 rounded">{questionText}</p>
-
-                                        <div className="mb-3">
-                                          <span className="text-sm font-semibold text-gray-800">Model Solution:</span>
-                                          <p className="text-sm text-gray-700 mt-1 bg-green-50 p-2 rounded border border-green-200">{modelAnswer}</p>
-                                        </div>
-
-                                        <div className="mb-3">
-                                          <span className="text-sm font-semibold text-gray-800">Student's Answer:</span>
-                                          <p className="text-sm text-gray-700 mt-1 bg-yellow-50 p-2 rounded border border-yellow-200">{studentAnswer}</p>
-                                        </div>
-
-                                        <div className="space-y-1.5 text-xs">
-                                          <p className="bg-green-50 p-2 rounded border border-green-200">
-                                            <span className="font-semibold text-green-700">✓ Strength:</span>
-                                            <span className="text-gray-700 ml-1">{subResult.strength}</span>
-                                          </p>
-                                          <p className="bg-red-50 p-2 rounded border border-red-200">
-                                            <span className="font-semibold text-red-700">✗ Weakness:</span>
-                                            <span className="text-gray-700 ml-1">{subResult.weakness}</span>
-                                          </p>
-                                          <p className="bg-blue-50 p-2 rounded border border-blue-200">
-                                            <span className="font-semibold text-blue-700">→ Improvement:</span>
-                                            <span className="text-gray-700 ml-1">{subResult.improvement}</span>
-                                          </p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Answer Analysis Tab */}
-        {currentTab === 'answer-analysis' && (
-          <div className="flex-1 overflow-hidden">
-            {uploadedAnswers.length > 0 && gradingResults[uploadedAnswers[0].id] ? (
-              <AnswerAnalysis
-                student={uploadedAnswers[0]}
-                answerKeyWithMarks={answerKeyWithMarks}
-                gradingResults={gradingResults[uploadedAnswers[0].id]}
-                studentAnswers={studentAnswers[uploadedAnswers[0].id]}
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full">
-                <div className="text-center">
-                  <p className="text-gray-500 text-lg mb-2">No graded answers available</p>
-                  <p className="text-gray-400 text-sm">Please grade a student's answer first to view the analysis</p>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Edit Marks Modal */}
-      {isEditMarksOpen && (
-        <EditMarksModal
-          answerKey={answerKeyWithMarks}
-          onSave={(updatedAnswerKey) => {
-            setAnswerKeyWithMarks(updatedAnswerKey);
-            setIsEditMarksOpen(false);
-          }}
-          onClose={() => setIsEditMarksOpen(false)}
-        />
-      )}
+function CollapsibleFeedback({ label, content, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
+  if (!content?.trim()) return null;
+  return (
+    <div className="border border-gray-200 rounded-lg overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-3 py-2 text-left text-sm font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors"
+      >
+        {label}
+        <svg className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      {open && <div className="px-3 py-2 text-sm text-gray-600 bg-white">{content}</div>}
     </div>
   );
 }
 
-// Edit Marks Modal Component
-function EditMarksModal({ answerKey, onSave, onClose }) {
-  const [marks, setMarks] = useState(() => {
-    // Initialize marks from existing answer key
-    const initialMarks = {};
-    Object.entries(answerKey.answer_key).forEach(([qNum, qData]) => {
-      initialMarks[qNum] = {};
-      if (qData.sub_questions) {
-        Object.keys(qData.sub_questions).forEach(subNum => {
-          initialMarks[qNum][subNum] = qData.sub_questions[subNum].marks || 2;
-        });
-      }
-    });
-    return initialMarks;
-  });
+function Toast({ message, onClose }) {
+  useEffect(() => {
+    const t = setTimeout(onClose, 3000);
+    return () => clearTimeout(t);
+  }, [onClose]);
+  return (
+    <div className="fixed bottom-6 right-6 z-[60] px-4 py-3 bg-emerald-600 text-white rounded-lg shadow-lg flex items-center gap-2">
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+      </svg>
+      {message}
+    </div>
+  );
+}
 
-  const handleSave = () => {
-    // Update answer key with marks
-    const updatedAnswerKey = JSON.parse(JSON.stringify(answerKey));
-    Object.entries(marks).forEach(([qNum, subMarks]) => {
-      Object.entries(subMarks).forEach(([subNum, markValue]) => {
-        if (updatedAnswerKey.answer_key[qNum]?.sub_questions?.[subNum]) {
-          updatedAnswerKey.answer_key[qNum].sub_questions[subNum].marks = parseInt(markValue);
-        }
-      });
+function ExamDetail({ exam, onBack, onUpdateExam }) {
+  const [students, setStudents] = useState(exam.students || []);
+  const [selectedStudent, setSelectedStudent] = useState(null);
+  const [isGradingOpen, setIsGradingOpen] = useState(false);
+  const [uploadFile, setUploadFile] = useState(null);
+  const [studentName, setStudentName] = useState('');
+  const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [studentSearch, setStudentSearch] = useState('');
+  const [sortBy, setSortBy] = useState('name'); // name | score
+  const [pdfPage, setPdfPage] = useState(1);
+  const [pdfNumPages, setPdfNumPages] = useState(null);
+  const [pdfScale, setPdfScale] = useState(1);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        if (isGradingOpen && !processing) setIsGradingOpen(false);
+        if (toast) setToast(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isGradingOpen, processing, toast]);
+
+  const answerKey = exam.answerKey;
+  const keyData = answerKey?.answer_key || answerKey;
+
+  const filteredStudents = students
+    .filter((s) => !studentSearch || s.name.toLowerCase().includes(studentSearch.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === 'score') {
+        const aPct = a.gradingResult?.summary?.percentage ?? -1;
+        const bPct = b.gradingResult?.summary?.percentage ?? -1;
+        return bPct - aPct;
+      }
+      return (a.name || '').localeCompare(b.name || '');
     });
-    onSave(updatedAnswerKey);
+
+  const classStats = students.length > 0 && students.every((s) => s.gradingResult?.summary)
+    ? (() => {
+        const scores = students.map((s) => s.gradingResult.summary.percentage);
+        return {
+          avg: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length),
+          max: Math.max(...scores),
+          min: Math.min(...scores),
+        };
+      })()
+    : null;
+
+  const handleGradeStudent = async () => {
+    if (!uploadFile || !studentName.trim()) {
+      setError('Please enter student name and select a file');
+      return;
+    }
+    setProcessing(true);
+    setError(null);
+    try {
+      const format = buildQuestionFormat(answerKey);
+      const safeName = studentName.trim().replace(/[^a-zA-Z0-9-_]/g, '_');
+      const uniqueFilename = `${safeName}_${Date.now()}_${uploadFile.name}`;
+      const processRes = await answerAPI.processAnswer(uploadFile, format, uniqueFilename);
+      if (!processRes.success || !processRes.result?.mapped_answers) {
+        throw new Error(processRes.error || 'Failed to process student answer');
+      }
+      const mappedAnswers = processRes.result.mapped_answers;
+      const keyWithMarks = addDefaultMarks(answerKey);
+      const gradeRes = await answerAPI.gradeStudentAnswer(keyWithMarks, mappedAnswers, studentName.trim());
+      if (!gradeRes.success) {
+        throw new Error(gradeRes.error || 'Grading failed');
+      }
+      const newStudent = {
+        id: Date.now().toString(),
+        name: studentName.trim(),
+        fileName: uniqueFilename,
+        mappedAnswers,
+        gradingResult: gradeRes,
+      };
+      const updated = { ...exam, students: [...students, newStudent] };
+      setStudents(updated.students);
+      onUpdateExam(updated);
+      setSelectedStudent(newStudent);
+      setIsGradingOpen(false);
+      setUploadFile(null);
+      setStudentName('');
+      setToast(`Graded ${studentName.trim()} — ${gradeRes.summary?.total_marks_obtained}/${gradeRes.summary?.total_marks_possible} (${gradeRes.summary?.percentage}%)`);
+    } catch (err) {
+      setError(err.message || 'Request failed');
+    } finally {
+      setProcessing(false);
+    }
   };
 
+  const pdfUrl = selectedStudent?.fileName
+    ? `${API_BASE}/students/${encodeURIComponent(selectedStudent.fileName)}`
+    : null;
+
+  const summary = selectedStudent?.gradingResult?.summary;
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-800">Edit Marks</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
-            <span className="text-2xl">×</span>
-          </button>
-        </div>
-
-        <div className="px-6 py-4 overflow-y-auto max-h-[60vh]">
-          {Object.entries(answerKey.answer_key).map(([qNum, qData]) => (
-            <div key={qNum} className="mb-6">
-              <h4 className="font-semibold text-gray-800 mb-3">{qNum}: {qData.question_text}</h4>
-              {qData.sub_questions && (
-                <div className="space-y-2 ml-6">
-                  {Object.entries(qData.sub_questions).map(([subNum, subData]) => (
-                    <div key={subNum} className="flex items-center gap-4 bg-gray-50 p-3 rounded">
-                      <span className="font-semibold text-gray-700 min-w-8">{subNum})</span>
-                      <p className="flex-1 text-sm text-gray-700">{subData.question_text?.substring(0, 100)}...</p>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="number"
-                          min="0"
-                          max="10"
-                          value={marks[qNum]?.[subNum] || 2}
-                          onChange={(e) => setMarks(prev => ({
-                            ...prev,
-                            [qNum]: {
-                              ...prev[qNum],
-                              [subNum]: e.target.value
-                            }
-                          }))}
-                          className="w-16 px-2 py-1 border border-gray-300 rounded text-sm"
-                        />
-                        <span className="text-sm text-gray-600">marks</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-end gap-3">
+    <div className="h-full flex flex-col">
+      {/* Header */}
+      <div className="p-6 border-b border-gray-200 bg-white shrink-0 shadow-sm">
+        <div className="flex items-center justify-between">
           <button
-            onClick={onClose}
-            className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors text-sm font-medium"
+            onClick={onBack}
+            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-lg px-2 py-1 -ml-2 hover:bg-gray-100"
           >
-            Cancel
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back
           </button>
+          <h1 className="text-xl font-semibold text-gray-900">{exam.name}</h1>
           <button
-            onClick={handleSave}
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium"
+            onClick={() => setIsGradingOpen(true)}
+            className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-sm"
           >
-            Save Marks
+            Start Grading
           </button>
         </div>
       </div>
+
+      <div className="flex-1 flex min-h-0">
+        {/* Left: Student list OR PDF viewer (when student selected) */}
+        <div className="w-[400px] border-r border-gray-200 bg-white flex flex-col shrink-0">
+          {selectedStudent ? (
+            /* PDF view - full height when student selected */
+            <>
+              <div className="p-2 border-b border-gray-200 flex items-center justify-between shrink-0">
+                <p className="text-sm font-medium text-gray-700 truncate">{selectedStudent.name}</p>
+                <button
+                  onClick={() => setSelectedStudent(null)}
+                  className="flex items-center gap-1.5 px-2 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                  Change student
+                </button>
+              </div>
+              <div className="flex-1 flex flex-col min-h-0 p-3 bg-gray-50">
+                <div className="flex items-center justify-between gap-2 mb-2 flex-wrap shrink-0">
+                  <p className="text-xs font-medium text-gray-600">Student PDF</p>
+                <div className="flex items-center gap-2">
+                  {pdfNumPages != null && pdfNumPages > 1 && (
+                    <div className="flex items-center gap-0.5">
+                      <button
+                        onClick={() => setPdfPage((p) => Math.max(1, p - 1))}
+                        disabled={pdfPage <= 1}
+                        className="p-1 rounded hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+                      <span className="text-xs text-gray-500 min-w-[2.5rem] text-center">
+                        {pdfPage}/{pdfNumPages}
+                      </span>
+                      <button
+                        onClick={() => setPdfPage((p) => Math.min(pdfNumPages, p + 1))}
+                        disabled={pdfPage >= pdfNumPages}
+                        className="p-1 rounded hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-0.5 border-l border-gray-200 pl-2">
+                    <button
+                      onClick={() => setPdfScale((z) => Math.max(0.5, z - 0.2))}
+                      className="p-1 rounded hover:bg-gray-200 text-xs font-medium"
+                    >
+                      −
+                    </button>
+                    <span className="text-xs text-gray-500 w-8 text-center">{Math.round(pdfScale * 100)}%</span>
+                    <button
+                      onClick={() => setPdfScale((z) => Math.min(1.5, z + 0.2))}
+                      className="p-1 rounded hover:bg-gray-200 text-xs font-medium"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                </div>
+                <div className="flex-1 min-h-0 overflow-auto bg-white rounded-lg border border-gray-200">
+                  {pdfUrl && (
+                    <Document
+                      file={pdfUrl}
+                      loading={
+                        <div className="flex items-center justify-center h-full">
+                          <div className="animate-pulse flex flex-col gap-2">
+                            <div className="h-4 w-32 bg-gray-200 rounded" />
+                            <div className="h-4 w-24 bg-gray-200 rounded" />
+                          </div>
+                        </div>
+                      }
+                      error={<div className="p-4 text-gray-500 text-sm">PDF not available</div>}
+                      onLoadSuccess={({ numPages }) => setPdfNumPages(numPages)}
+                    >
+                      <Page pageNumber={pdfPage} width={360 * pdfScale} renderTextLayer={false} />
+                    </Document>
+                  )}
+                </div>
+              </div>
+            </>
+          ) : (
+            /* Student list view */
+            <>
+              <div className="p-4 border-b border-gray-100 shrink-0">
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-sm font-medium text-gray-700">Students</p>
+                  {students.length > 0 && (
+                    <span className="text-xs text-gray-500">{students.length} graded</span>
+                  )}
+                </div>
+                {students.length > 1 && (
+                  <div className="flex gap-2 mb-2">
+                    <input
+                      type="text"
+                      placeholder="Search..."
+                      value={studentSearch}
+                      onChange={(e) => setStudentSearch(e.target.value)}
+                      className="flex-1 px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    />
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500/20"
+                    >
+                      <option value="name">Name</option>
+                      <option value="score">Score</option>
+                    </select>
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 overflow-auto p-2">
+                {students.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center p-8 text-center">
+                    <div className="w-14 h-14 rounded-full bg-indigo-50 flex items-center justify-center mb-4">
+                      <svg className="w-7 h-7 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 font-medium mb-1">No students graded yet</p>
+                    <p className="text-gray-500 text-sm mb-4">Click Start Grading to add a student</p>
+                    <button
+                      onClick={() => setIsGradingOpen(true)}
+                      className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700"
+                    >
+                      Start Grading
+                    </button>
+                  </div>
+                ) : (
+                  filteredStudents.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => { setSelectedStudent(s); setPdfPage(1); }}
+                      className="w-full text-left p-3 rounded-lg mb-1 transition-all duration-200 hover:bg-gray-50 border border-transparent"
+                    >
+                      <div className="flex items-center justify-between">
+                        <p className="font-medium text-gray-900 truncate">{s.name}</p>
+                        {s.gradingResult?.summary && (
+                          <MarksBadge
+                            obtained={s.gradingResult.summary.total_marks_obtained}
+                            total={s.gradingResult.summary.total_marks_possible}
+                          />
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        {s.gradingResult?.summary
+                          ? `${s.gradingResult.summary.total_marks_obtained}/${s.gradingResult.summary.total_marks_possible} (${s.gradingResult.summary.percentage}%)`
+                          : '—'}
+                      </p>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Right: Score card + Question comparison */}
+        <div className="flex-1 overflow-auto bg-[#f8fafc]">
+          {!selectedStudent ? (
+            <div className="flex flex-col items-center justify-center h-full text-gray-500">
+              <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                </svg>
+              </div>
+              <p className="font-medium text-gray-600">Select a student to view grading</p>
+              <p className="text-sm mt-1">Choose from the list on the left</p>
+            </div>
+          ) : (
+            <div className="p-6 max-w-3xl mx-auto">
+              {/* Score card + class summary */}
+              <div className="mb-6 flex flex-col sm:flex-row gap-4">
+                <div className="flex-1 bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                  <p className="text-sm font-medium text-gray-500 mb-1">{selectedStudent.name}</p>
+                  {summary ? (
+                    <>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-3xl font-bold text-gray-900">
+                          {summary.total_marks_obtained}/{summary.total_marks_possible}
+                        </span>
+                        <span className="text-lg font-medium text-indigo-600">{summary.percentage}%</span>
+                      </div>
+                      <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                          style={{ width: `${summary.percentage}%` }}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <p className="text-gray-500">—</p>
+                  )}
+                </div>
+                {classStats && students.length > 1 && (
+                  <div className="flex gap-3 sm:flex-1">
+                    <div className="flex-1 bg-white rounded-xl border border-gray-200 p-3 shadow-sm text-center">
+                      <p className="text-xs text-gray-500">Class avg</p>
+                      <p className="text-lg font-semibold text-gray-900">{classStats.avg}%</p>
+                    </div>
+                    <div className="flex-1 bg-white rounded-xl border border-gray-200 p-3 shadow-sm text-center">
+                      <p className="text-xs text-gray-500">Highest</p>
+                      <p className="text-lg font-semibold text-emerald-600">{classStats.max}%</p>
+                    </div>
+                    <div className="flex-1 bg-white rounded-xl border border-gray-200 p-3 shadow-sm text-center">
+                      <p className="text-xs text-gray-500">Lowest</p>
+                      <p className="text-lg font-semibold text-amber-600">{classStats.min}%</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Questions */}
+              <div className="space-y-6">
+                {keyData && Object.entries(keyData).map(([qNum, q]) => (
+                  <div key={qNum} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
+                      <p className="font-semibold text-gray-900">{qNum}</p>
+                    </div>
+                    <div className="p-4 space-y-4">
+                      {q.sub_questions && Object.entries(q.sub_questions).map(([sub, data]) => {
+                        const studentAns = getStudentAnswer(selectedStudent.mappedAnswers, qNum, sub);
+                        const grading = selectedStudent.gradingResult?.grading_results?.[qNum]?.sub_questions?.[sub];
+                        return (
+                          <div key={sub} className="pl-4 border-l-2 border-indigo-200 bg-indigo-50/30 rounded-r-lg p-3">
+                            <div className="flex items-start justify-between gap-2 mb-2">
+                              <p className="text-sm font-medium text-gray-700">{sub}) {data.question_text || '—'}</p>
+                              {grading && <MarksBadge obtained={grading.marks_obtained} total={grading.total_marks} />}
+                            </div>
+                            <div className="grid gap-2 text-sm">
+                              <div>
+                                <p className="text-xs font-medium text-gray-500 mb-1">Model answer</p>
+                                <p className="text-gray-700 bg-emerald-50/80 p-2.5 rounded-lg border border-emerald-100">
+                                  {decodeHtmlEntities(data.answer || '—')}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-xs font-medium text-gray-500 mb-1">Student answer</p>
+                                <p className="text-gray-700 bg-blue-50/80 p-2.5 rounded-lg border border-blue-100">
+                                  {decodeHtmlEntities(studentAns?.answer || '—')}
+                                </p>
+                              </div>
+                            </div>
+                            {grading && (
+                              <div className="mt-3 space-y-2">
+                                <CollapsibleFeedback label="Strength" content={grading.strength} defaultOpen={false} />
+                                <CollapsibleFeedback label="Weakness" content={grading.weakness} defaultOpen={false} />
+                                <CollapsibleFeedback label="Improvement" content={grading.improvement} defaultOpen={true} />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Add Student modal */}
+      {isGradingOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => !processing && setIsGradingOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-gray-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Add Student</h3>
+            <input
+              type="text"
+              value={studentName}
+              onChange={(e) => setStudentName(e.target.value)}
+              placeholder="Student name"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 mb-4"
+            />
+            <label className="block border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/30 transition-colors mb-4">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf"
+                className="hidden"
+                onChange={(e) => setUploadFile(e.target.files[0])}
+              />
+              {uploadFile ? (
+                <p className="text-sm font-medium text-indigo-600">{uploadFile.name}</p>
+              ) : (
+                <>
+                  <svg className="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                  <p className="text-sm text-gray-600">Select student answer PDF</p>
+                </>
+              )}
+            </label>
+            {error && (
+              <div className="mb-4 px-3 py-2 bg-red-50 text-red-700 text-sm rounded-lg border border-red-100">
+                {error}
+              </div>
+            )}
+            {processing && (
+              <div className="mb-4 flex items-center gap-2 text-indigo-600">
+                <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                <span className="text-sm font-medium">Processing & grading...</span>
+              </div>
+            )}
+            <div className="flex gap-2">
+              <button
+                onClick={() => setIsGradingOpen(false)}
+                disabled={processing}
+                className="flex-1 py-2.5 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleGradeStudent}
+                disabled={processing || !studentName.trim() || !uploadFile}
+                className="flex-1 py-2.5 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+              >
+                {processing ? 'Grading...' : 'Grade'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toast && <Toast message={toast} onClose={() => setToast(null)} />}
     </div>
   );
 }

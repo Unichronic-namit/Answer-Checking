@@ -16,8 +16,8 @@ from openai import OpenAI
 # Import pipeline
 from pipeline_ui import AnswerSheetPipelineUI
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from project root (parent of answer_checker)
+load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS
@@ -254,6 +254,21 @@ def serve_output_file(filename):
             data = json.load(f)
 
         return jsonify(data)
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/students/<path:filename>', methods=['GET'])
+def serve_student_file(filename):
+    """Serve student PDF files from uploads/students directory"""
+    try:
+        student_dir = UPLOAD_FOLDER / 'students'
+        file_path = student_dir / filename
+        if not file_path.exists():
+            return jsonify({'error': 'File not found'}), 404
+        if file_path.suffix.lower() != '.pdf':
+            return jsonify({'error': 'Only PDF files can be served'}), 403
+        return send_file(file_path, mimetype='application/pdf', as_attachment=False)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -555,45 +570,63 @@ def process_model_answer():
         model_answer_content = pipeline.marker_client.convert_to_markdown(str(model_answer_path))
         print(f"  ✓ Extracted {len(model_answer_content)} characters from model answer paper")
 
-        # Run model answer mapping crew
-        print("\nStep 3: Running AI agent to create answer key...")
-        from crew import AnswerCheckerCrew
-        crew = AnswerCheckerCrew()
-        crew_result = crew.run_model_answer_mapping(question_paper_content, model_answer_content)
-
-        # Parse JSON from crew result
-        raw_output = crew_result.raw if hasattr(crew_result, 'raw') else str(crew_result)
-
-        print("\n" + "="*80)
-        print("RAW CREW OUTPUT:")
-        print("="*80)
-        print(raw_output)
-        print("="*80 + "\n")
-
-        # Clean markdown code blocks
+        # Run model answer mapping (section-by-section to avoid output token limits)
+        print("\nStep 3: Running AI agent to create answer key (section-by-section)...")
         import re
         import json
-        cleaned = raw_output.strip()
-        cleaned = re.sub(r'```json\s*', '', cleaned)
-        cleaned = re.sub(r'```\s*', '', cleaned)
+        from crew import AnswerCheckerCrew
 
-        # Parse JSON
-        try:
-            answer_key = json.loads(cleaned)
-        except json.JSONDecodeError as e:
-            print(f"\n✗ JSON Decode Error: {str(e)}")
-            print(f"Cleaned output:\n{cleaned[:500]}...\n")
+        def parse_crew_output(raw_output):
+            """Parse JSON from crew output, return (parsed_dict, error_msg)."""
+            cleaned = raw_output.strip()
+            cleaned = re.sub(r'```json\s*', '', cleaned)
+            cleaned = re.sub(r'```\s*', '', cleaned)
+            try:
+                return json.loads(cleaned), None
+            except json.JSONDecodeError:
+                json_match = re.search(r'\{.*\}', cleaned, re.DOTALL)
+                if json_match:
+                    try:
+                        return json.loads(json_match.group()), None
+                    except json.JSONDecodeError:
+                        pass
+            return None, "No valid JSON found"
 
-            # Try to extract JSON from text
-            json_match = re.search(r'\{.*\}', cleaned, re.DOTALL)
-            if json_match:
-                try:
-                    answer_key = json.loads(json_match.group())
-                except json.JSONDecodeError as e2:
-                    print(f"\n✗ Failed to parse extracted JSON: {str(e2)}")
-                    raise ValueError(f"Could not parse JSON from crew output. Error: {str(e2)}")
+        crew = AnswerCheckerCrew()
+
+        # Step 3a: Detect structure (minimal output) - truncate if very long to avoid input limits
+        print("  3a. Detecting question structure...")
+        struct_input = question_paper_content[:15000] + ("..." if len(question_paper_content) > 15000 else "")
+        struct_result = crew.run_model_answer_structure(struct_input)
+        struct_raw = struct_result.raw if hasattr(struct_result, 'raw') else str(struct_result)
+        structure, struct_err = parse_crew_output(struct_raw)
+        if structure is None:
+            print(f"  ⚠ Structure detection failed ({struct_err}). Falling back to single-pass...")
+            structure = {'question_format': '', 'sections': ['Q1']}
+        raw_sections = structure.get('sections', ['Q1'])
+        sections = [s if str(s).upper().startswith('Q') else f'Q{s}' for s in raw_sections]
+        question_format = structure.get('question_format', '')
+        print(f"  ✓ Detected sections: {sections}")
+
+        # Step 3b: Extract each section
+        merged_answer_key = {}
+        for i, section in enumerate(sections):
+            print(f"  3b. Extracting {section} ({i+1}/{len(sections)})...")
+            section_result = crew.run_model_answer_section(
+                question_paper_content, model_answer_content, section
+            )
+            section_raw = section_result.raw if hasattr(section_result, 'raw') else str(section_result)
+            section_data, section_err = parse_crew_output(section_raw)
+            if section_data and section_data.get('answer_key'):
+                merged_answer_key.update(section_data['answer_key'])
+                print(f"  ✓ {section} extracted")
             else:
-                raise ValueError("Could not parse JSON from crew output - no JSON found in response")
+                print(f"  ⚠ {section} parse failed ({section_err}), skipping")
+
+        answer_key = {
+            'question_format': question_format or _infer_question_format(merged_answer_key),
+            'answer_key': merged_answer_key
+        }
 
         # Prepare result
         result = {
@@ -627,15 +660,91 @@ def process_model_answer():
         print(f"  Questions: {len(answer_key.get('answer_key', {}))}")
         print(f"{'='*60}\n")
 
-        # Cleanup temp files
-        question_paper_path.unlink(missing_ok=True)
-        model_answer_path.unlink(missing_ok=True)
+        # Cleanup temp files (ignore errors - Windows/OneDrive may lock files)
+        try:
+            question_paper_path.unlink(missing_ok=True)
+            model_answer_path.unlink(missing_ok=True)
+        except OSError as e:
+            print(f"  ⚠ Could not delete temp files (may be locked): {e}")
 
         return jsonify(result)
 
     except Exception as e:
         print(f"\n✗ Error: {str(e)}\n")
         return jsonify({'success': False, 'error': str(e)}), 500
+
+
+def _infer_question_format(answer_key: dict) -> str:
+    """Infer question_format from answer_key structure when not provided."""
+    if not answer_key:
+        return ''
+    import re
+    def sort_key(x):
+        m = re.match(r'Q?(\d+)', str(x))
+        return (int(m.group(1)) if m else 0, x)
+    parts = []
+    for q_num in sorted(answer_key.keys(), key=sort_key):
+        q = answer_key.get(q_num, {})
+        subs = q.get('sub_questions', {})
+        if subs:
+            sub_str = ' '.join(f"{s})" for s in subs.keys())
+            parts.append(f"Q.{q_num[1:] if q_num.startswith('Q') else q_num} {sub_str}")
+        else:
+            parts.append(f"Q.{q_num[1:] if q_num.startswith('Q') else q_num}")
+    return '; '.join(parts)
+
+
+def _normalize_student_answers(student_answers: dict) -> dict:
+    """
+    Transform flat mapped_answers (Q1.i, Q1.ii, Q2.i) to nested (Q1.sub_questions) format
+    that the grader expects. If already nested, return as-is.
+    """
+    if not student_answers:
+        return {}
+
+    # Check if already nested (has Q1, Q2 with sub_questions)
+    first_key = next(iter(student_answers.keys()), None)
+    if not first_key:
+        return {}
+    first_val = student_answers[first_key]
+    if isinstance(first_val, dict) and 'sub_questions' in first_val:
+        return student_answers  # Already nested
+
+    # Flat format: Q1.i, Q1.ii, Q2.i -> transform to nested
+    import re
+    nested = {}
+    for flat_key, item_data in student_answers.items():
+        # Match Q1.i, Q1.ii, Q2.a, Q3.1, etc.
+        match = re.match(r'^(Q\d+)\.([^.]+)$', flat_key)
+        if not match:
+            continue
+        main_q, sub_q = match.group(1), match.group(2)
+        if main_q not in nested:
+            nested[main_q] = {'sub_questions': {}}
+        nested[main_q]['sub_questions'][sub_q] = item_data
+    return nested
+
+
+def _build_zero_marks_grading(question_num: str, model_question: dict) -> dict:
+    """Build grading result with 0 marks when student provided no answers."""
+    sub_questions = model_question.get('sub_questions', {})
+    total_possible = sum(s.get('total_marks', s.get('marks', 0)) for s in sub_questions.values())
+    sub_results = {}
+    for sub_key, sub_data in sub_questions.items():
+        marks = sub_data.get('total_marks', sub_data.get('marks', 0))
+        sub_results[sub_key] = {
+            'marks_obtained': 0,
+            'total_marks': marks,
+            'strength': 'No answer provided to evaluate.',
+            'weakness': 'Student did not provide an answer for this question.',
+            'improvement': 'Please attempt all questions. Even partial answers may receive credit.'
+        }
+    return {
+        'question_number': question_num,
+        'total_marks_obtained': 0,
+        'total_marks_possible': total_possible,
+        'sub_questions': sub_results
+    }
 
 
 @app.route('/grade-student-answer', methods=['POST'])
@@ -671,6 +780,9 @@ def grade_student_answer():
                 'error': 'Both answer_key_with_marks and student_answers are required'
             }), 400
 
+        # Transform flat mapped_answers (Q1.i, Q1.ii) to nested (Q1.sub_questions) if needed
+        student_answers = _normalize_student_answers(student_answers)
+
         print("\n" + "="*80)
         print(f"GRADING STUDENT ANSWERS: {student_name}")
         print("="*80)
@@ -694,6 +806,16 @@ def grade_student_answer():
 
             # Get student answers for this question
             student_question = student_answers.get(question_num, {})
+            student_sub = student_question.get('sub_questions', {})
+
+            # If no student answers for this question, return 0 marks (skip agent call)
+            if not student_sub:
+                print(f"  ⚠ No student answers for {question_num} - assigning 0 marks")
+                grading_result = _build_zero_marks_grading(question_num, model_question)
+                grading_results[question_num] = grading_result
+                total_marks_obtained += grading_result.get('total_marks_obtained', 0)
+                total_marks_possible += grading_result.get('total_marks_possible', 0)
+                continue
 
             # Run grading for this question
             crew_result = crew.run_grading(

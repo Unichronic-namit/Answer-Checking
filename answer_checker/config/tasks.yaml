@@ -238,7 +238,7 @@ map_answers:
 
 map_model_answers:
   description: >
-    CRITICAL REQUIREMENT - CREATE ANSWER KEY WITH QUESTION TEXT + ANSWERS
+    CRITICAL: Your ENTIRE response must be ONLY a JSON object. The FIRST character you output MUST be {{. The LAST character MUST be }}. No preamble. No "I can give...". No explanation. Just the raw JSON.
 
     You are creating an answer key by mapping questions from the question paper
     with answers from the model answer paper.
@@ -281,12 +281,11 @@ map_model_answers:
     - If a question or answer is unclear, mark it but don't invent text
 
     ABSOLUTELY CRITICAL - OUTPUT FORMAT:
-    - You MUST return ONLY the JSON object
-    - DO NOT include ANY explanatory text before or after the JSON
-    - DO NOT say "Here is the answer" or "I now can give a great answer"
-    - DO NOT wrap the JSON in markdown code blocks
-    - Your ENTIRE response must be ONLY the raw JSON object starting with {{ and ending with }}
-    - NOTHING ELSE - just the JSON object
+    - Your FIRST character MUST be {{ - nothing before it
+    - Your LAST character MUST be }} - nothing after it
+    - DO NOT say "Here is the answer" or "I now can give a great answer" or any similar phrase
+    - DO NOT wrap in markdown. Output raw JSON only.
+    - If you write anything other than the JSON object, the system will FAIL.
 
   expected_output: >
     CRITICAL: Return ONLY the raw JSON object. No explanatory text. No "Here is..." or "I can give...".
@@ -341,6 +340,46 @@ map_model_answers:
     5. If no sub-questions exist, use empty object: {{"sub_questions": {{}}}}
     6. If question/answer not found, use empty string: ""
     7. DO NOT generate or create any content not in the source documents
+
+map_model_answers_structure:
+  description: >
+    MINIMAL OUTPUT TASK - Detect question structure only. Do NOT extract answers.
+
+    QUESTION PAPER:
+    {question_paper_content}
+
+    YOUR TASK: Analyze the question paper and return ONLY:
+    1. question_format: The detected format string (e.g. "Q.1 i) ii) iii); Q.2 i) ii) iii)")
+    2. sections: Array of main question identifiers in order (e.g. ["Q1", "Q2", "Q3"])
+
+    Return ONLY this JSON - nothing else. No answers. No question text. Just structure.
+    {{"question_format": "...", "sections": ["Q1", "Q2", "Q3"]}}
+
+  expected_output: >
+    ONLY a JSON object: {{"question_format": "string", "sections": ["Q1", "Q2", ...]}}
+    No other text. No answers.
+
+map_model_answers_section:
+  description: >
+    EXTRACT ONE SECTION ONLY. Your output must contain ONLY {section}.
+
+    QUESTION PAPER:
+    {question_paper_content}
+
+    MODEL ANSWER PAPER:
+    {model_answer_content}
+
+    TARGET SECTION: {section}
+
+    Extract ONLY {section} and its sub-questions. Return JSON:
+    {{"answer_key": {{"{section}": {{"question_text": "...", "main_answer": "", "sub_questions": {{"i": {{...}}, "ii": {{...}}}}}}}}}}
+
+    Rules: Extract EXACT text. No paraphrasing. Copy answers exactly from model paper.
+    If answer not found, use "". Sub-questions in order: i, ii, iii, iv, v...
+    Output ONLY the JSON object. First char {{, last char }}.
+
+  expected_output: >
+    JSON with answer_key containing ONLY {section}. No other questions.
 
 grade_answers:
   description: >

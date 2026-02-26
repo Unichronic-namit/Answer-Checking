@@ -137,7 +137,8 @@ DO NOT create new keys. Only update keys from the incomplete list.
             max_iter=25
         )
 
-    def create_model_answer_task(self, agent: Agent, question_paper_content: str, model_answer_content: str) -> Task:
+    def create_model_answer_task(self, agent: Agent, question_paper_content: str, model_answer_content: str,
+                                 retry_feedback: str = None) -> Task:
         """
         Create the model answer mapping task
 
@@ -145,6 +146,7 @@ DO NOT create new keys. Only update keys from the incomplete list.
             agent: The agent to assign the task to
             question_paper_content: Text from question paper
             model_answer_content: Text from model answer paper
+            retry_feedback: Optional message to prepend when retrying after invalid output
 
         Returns:
             Configured task
@@ -156,6 +158,8 @@ DO NOT create new keys. Only update keys from the incomplete list.
             question_paper_content=question_paper_content or "[NOT AVAILABLE]",
             model_answer_content=model_answer_content or "[NOT AVAILABLE]"
         )
+        if retry_feedback:
+            description = retry_feedback + "\n\n" + description
 
         return Task(
             description=description,
@@ -163,13 +167,15 @@ DO NOT create new keys. Only update keys from the incomplete list.
             agent=agent
         )
 
-    def run_model_answer_mapping(self, question_paper_content: str, model_answer_content: str) -> dict:
+    def run_model_answer_mapping(self, question_paper_content: str, model_answer_content: str,
+                                  retry_feedback: str = None) -> dict:
         """
         Run the crew to create answer key from question paper and model answer paper
 
         Args:
             question_paper_content: Text from question paper (Marker API)
             model_answer_content: Text from model answer paper (Marker API)
+            retry_feedback: Optional message when retrying after invalid output
 
         Returns:
             Result from the crew
@@ -178,7 +184,10 @@ DO NOT create new keys. Only update keys from the incomplete list.
         agent = self.create_model_answer_agent()
 
         print("  → Creating model answer mapping task...")
-        task = self.create_model_answer_task(agent, question_paper_content, model_answer_content)
+        task = self.create_model_answer_task(
+            agent, question_paper_content, model_answer_content,
+            retry_feedback=retry_feedback
+        )
 
         print("  → Running crew for model answer mapping...")
         crew = Crew(
@@ -189,6 +198,52 @@ DO NOT create new keys. Only update keys from the incomplete list.
             tracing=True  # Enable tracing for debugging
         )
 
+        result = crew.kickoff()
+        return result
+
+    def create_model_answer_structure_task(self, agent: Agent, question_paper_content: str) -> Task:
+        """Create task to detect question structure only (minimal output)."""
+        config = self.tasks_config['map_model_answers_structure']
+        description = config['description'].format(
+            question_paper_content=question_paper_content or "[NOT AVAILABLE]"
+        )
+        return Task(
+            description=description,
+            expected_output=config['expected_output'],
+            agent=agent
+        )
+
+    def create_model_answer_section_task(self, agent: Agent, question_paper_content: str,
+                                         model_answer_content: str, section: str) -> Task:
+        """Create task to extract one section only."""
+        config = self.tasks_config['map_model_answers_section']
+        description = config['description'].format(
+            question_paper_content=question_paper_content or "[NOT AVAILABLE]",
+            model_answer_content=model_answer_content or "[NOT AVAILABLE]",
+            section=section
+        )
+        return Task(
+            description=description,
+            expected_output=config['expected_output'].format(section=section),
+            agent=agent
+        )
+
+    def run_model_answer_structure(self, question_paper_content: str) -> dict:
+        """Detect question structure (sections + format) - minimal output."""
+        agent = self.create_model_answer_agent()
+        task = self.create_model_answer_structure_task(agent, question_paper_content)
+        crew = Crew(agents=[agent], tasks=[task], process=Process.sequential, verbose=True, tracing=True)
+        result = crew.kickoff()
+        return result
+
+    def run_model_answer_section(self, question_paper_content: str, model_answer_content: str,
+                                  section: str) -> dict:
+        """Extract one section (e.g. Q1) from question + model answer."""
+        agent = self.create_model_answer_agent()
+        task = self.create_model_answer_section_task(
+            agent, question_paper_content, model_answer_content, section
+        )
+        crew = Crew(agents=[agent], tasks=[task], process=Process.sequential, verbose=True, tracing=True)
         result = crew.kickoff()
         return result
 

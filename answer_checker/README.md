@@ -1,6 +1,77 @@
-# Answer Checker API - Process Endpoint Documentation
+# Answer Checker
 
-## Overview
+AI-powered system for grading student answer sheets. Uses CrewAI agents, Marker API for OCR, and a React + Flask stack.
+
+## Quick Start
+
+### 1. Environment Setup
+
+Create a `.env` file in the project root (parent of `answer_checker`):
+
+```env
+OPENAI_API_KEY=your-openai-api-key
+MARKER_API_KEY=your-marker-api-key
+MARKER_API_URL=https://www.datalab.to/api/v1/marker
+OPENAI_MODEL_NAME=gpt-4
+```
+
+### 2. Install & Run
+
+```bash
+# Backend
+cd answer_checker
+pip install -r requirements.txt
+python app.py
+
+# Frontend (separate terminal)
+cd answer_checker/frontend
+npm install
+npm run dev
+```
+
+### 3. Use the App
+
+1. Open http://localhost:5173
+2. Create an exam: upload question paper + model answer PDF
+3. Add students: upload student answer PDFs
+4. View grading: PDF on left, evaluation on right
+
+---
+
+## Features
+
+- **Create Answer Key** – Section-by-section extraction from question + model answer (avoids output token limits)
+- **Process Student Answers** – Zero-hallucination extraction with evidence verification
+- **Grade Answers** – AI grading with marks, strengths, weaknesses, and improvements
+- **Notion-style UI** – Exam list, student list, PDF viewer, search/sort
+
+---
+
+## API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/process` | POST | Process student answer sheet (extract answers) |
+| `/create-answer-key` | POST | Create answer key from question + model papers |
+| `/grade-student-answer` | POST | Grade student answers against answer key |
+| `/health` | GET | Health check |
+| `/docs` | GET | Swagger API documentation |
+
+---
+
+## Create Answer Key (Section-by-Section)
+
+The system creates answer keys by processing sections separately to avoid LLM output token limits:
+
+1. **Structure detection** – Detects question format and sections (Q1, Q2, Q3, …)
+2. **Section extraction** – Extracts each section separately
+3. **Merge** – Combines all sections into one answer key
+
+Optional: set `OPENAI_LLM_MAX_TOKENS=4096` in `.env` if individual sections are still truncated.
+
+---
+
+## Process Endpoint (Student Answer Extraction)
 
 The `/process` endpoint is the core of the Answer Checker system. It processes student answer sheets using a sophisticated AI-powered pipeline with **zero-hallucination accuracy mode**. The system uses multiple AI agents working together to extract, validate, and organize answers from PDF documents.
 
@@ -957,21 +1028,23 @@ curl -X POST http://localhost:5000/process \
 
 ### Environment Variables
 
-- `MARKER_API_URL`: URL of the Marker API endpoint
-- `MARKER_API_KEY`: (Optional) API key for Marker API
-- `OPENAI_API_KEY`: OpenAI API key (for GPT-4 extraction if needed)
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `OPENAI_API_KEY` | Yes | OpenAI API key for CrewAI agents |
+| `MARKER_API_URL` | Yes | Marker API endpoint (e.g. `https://www.datalab.to/api/v1/marker`) |
+| `MARKER_API_KEY` | Yes | Marker API key for PDF extraction |
+| `OPENAI_MODEL_NAME` | No | Model name (default: gpt-4) |
+| `OPENAI_LLM_MAX_TOKENS` | No | Max output tokens (e.g. 4096) if sections are truncated |
 
 ### Agent Configuration
 
-Agents are configured in `answer_checker/config/agents.yaml`:
-- Role definitions
-- Goals
-- Backstories
+Agents are configured in `config/agents.yaml`:
+- **answer_mapper** – Extracts student answers from PDFs
+- **model_answer_mapper** – Creates answer keys from question + model papers
+- **answer_grader** – Grades student answers with feedback
 
-Tasks are configured in `answer_checker/config/tasks.yaml`:
-- Task descriptions
-- Expected outputs
-- Prompt templates
+Tasks are configured in `config/tasks.yaml`:
+- Task descriptions, expected outputs, prompt templates
 
 ---
 
@@ -999,6 +1072,18 @@ Tasks are configured in `answer_checker/config/tasks.yaml`:
    - System will attempt to merge in next chunk
    - Check final result for merged answers
 
+5. **"No JSON found in grading output"**
+   - Student answers may be empty – ensure process completed successfully
+   - Backend normalizes flat (`Q1.i`) to nested format automatically
+
+6. **Incomplete answer key (missing Q3, Q4, etc.)**
+   - Section-by-section extraction should fix this
+   - If still truncated, add `OPENAI_LLM_MAX_TOKENS=4096` to `.env`
+
+7. **Marker API 403 Forbidden**
+   - Verify `MARKER_API_KEY` and `MARKER_API_URL` in `.env`
+   - Ensure `.env` is in project root (parent of `answer_checker`)
+
 ---
 
 ## Performance Considerations
@@ -1013,12 +1098,12 @@ Tasks are configured in `answer_checker/config/tasks.yaml`:
 
 ## Related Endpoints
 
-- `POST /gpt4-extract` - Extract text using GPT-4 only
-- `POST /process-model-answer` - Create answer key from question + model papers
-- `POST /grade-student-answer` - Grade student answers against answer key
-- `GET /health` - Health check
-- `GET /list` - List all processed students
-- `GET /docs` - Swagger API documentation
+- `POST /create-answer-key` – Create answer key from question + model papers (section-by-section)
+- `POST /process` – Extract student answers from PDF
+- `POST /grade-student-answer` – Grade student answers against answer key
+- `GET /health` – Health check
+- `GET /students/<filename>` – Serve student PDF files
+- `GET /docs` – Swagger API documentation
 
 ---
 
@@ -1036,4 +1121,4 @@ Tasks are configured in `answer_checker/config/tasks.yaml`:
 
 ---
 
-**Last Updated:** 2024-01-20
+**Last Updated:** 2025-02

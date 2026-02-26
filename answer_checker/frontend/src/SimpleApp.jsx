@@ -1,252 +1,325 @@
 import { useState } from 'react';
 import { answerAPI } from './api';
 
+const DEFAULT_MARKS_PER_QUESTION = 2;
+
+// Add default marks to answer key for grading
+function addDefaultMarks(answerKey, marksPerQuestion = DEFAULT_MARKS_PER_QUESTION) {
+  const result = JSON.parse(JSON.stringify(answerKey));
+  const key = result.answer_key || result;
+
+  Object.keys(key).forEach((qNum) => {
+    const q = key[qNum];
+    if (q.sub_questions) {
+      Object.keys(q.sub_questions).forEach((subKey) => {
+        q.sub_questions[subKey].marks = q.sub_questions[subKey].marks ?? marksPerQuestion;
+        q.sub_questions[subKey].total_marks = q.sub_questions[subKey].total_marks ?? marksPerQuestion;
+      });
+    }
+  });
+
+  return result;
+}
+
 function SimpleApp() {
-  const [file, setFile] = useState(null);
-  const [questionFormat, setQuestionFormat] = useState('Q.1 i), ii), iii), iv), v), vi), vii), viii), ix), x); Q.2 i), ii), iii), iv), v), vi), vii), viii)');
-  const [processing, setProcessing] = useState(false);
-  const [result, setResult] = useState(null);
-  const [processedList, setProcessedList] = useState([]);
+  // Step 1 & 2: Question paper + model solution
+  const [questionPaper, setQuestionPaper] = useState(null);
+  const [modelSolution, setModelSolution] = useState(null);
+  const [creatingKey, setCreatingKey] = useState(false);
+  const [answerKey, setAnswerKey] = useState(null);
+  const [answerKeyError, setAnswerKeyError] = useState(null);
 
-  const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
-  };
+  // Step 3: Student answer
+  const [studentFile, setStudentFile] = useState(null);
+  const [processingStudent, setProcessingStudent] = useState(false);
+  const [studentAnswers, setStudentAnswers] = useState(null);
+  const [studentName, setStudentName] = useState('Student');
+  const [studentError, setStudentError] = useState(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!file) {
-      alert('Please select a file');
+  // Step 4: Grading
+  const [grading, setGrading] = useState(false);
+  const [gradingResult, setGradingResult] = useState(null);
+  const [gradingError, setGradingError] = useState(null);
+
+  const handleCreateAnswerKey = async () => {
+    if (!questionPaper || !modelSolution) {
+      alert('Please upload both question paper and model solution');
       return;
     }
 
-    setProcessing(true);
-    setResult(null);
+    setCreatingKey(true);
+    setAnswerKeyError(null);
+    setAnswerKey(null);
 
     try {
-      const response = await answerAPI.processAnswer(file, questionFormat);
-      setResult(response);
-
-      // Refresh the list
-      loadProcessedList();
-    } catch (error) {
-      setResult({
-        success: false,
-        error: error.message
-      });
-    } finally {
-      setProcessing(false);
-    }
-  };
-
-  const loadProcessedList = async () => {
-    try {
-      const response = await answerAPI.listProcessed();
-      if (response.success) {
-        setProcessedList(response.students);
+      const res = await answerAPI.createAnswerKey(questionPaper, modelSolution);
+      if (res.success && res.result) {
+        const key = res.result.question_format ? res.result : { answer_key: res.result };
+        setAnswerKey(key);
+      } else {
+        setAnswerKeyError(res.error || 'Failed to create answer key');
       }
-    } catch (error) {
-      console.error('Failed to load processed list:', error);
+    } catch (err) {
+      setAnswerKeyError(err.message || 'Request failed');
+    } finally {
+      setCreatingKey(false);
     }
   };
+
+  const handleProcessStudent = async () => {
+    if (!studentFile || !answerKey) {
+      alert('Please upload student answer and create answer key first');
+      return;
+    }
+
+    // Build question format from answer key if not present
+    let format = answerKey.question_format;
+    if (!format && answerKey.answer_key) {
+      format = Object.entries(answerKey.answer_key)
+        .map(([qNum, q]) => {
+          const subs = q.sub_questions ? Object.keys(q.sub_questions).map((s) => s + ')').join(' ') : '';
+          return `Q.${qNum.slice(1)} ${subs}`.trim();
+        })
+        .join('; ');
+    }
+    if (!format) {
+      alert('Could not determine question format from answer key');
+      return;
+    }
+
+    setProcessingStudent(true);
+    setStudentError(null);
+    setStudentAnswers(null);
+
+    try {
+      const res = await answerAPI.processAnswer(studentFile, format);
+      if (res.success && res.result?.mapped_answers) {
+        setStudentAnswers(res.result.mapped_answers);
+      } else {
+        setStudentError(res.error || 'Failed to process student answer');
+      }
+    } catch (err) {
+      setStudentError(err.message || 'Request failed');
+    } finally {
+      setProcessingStudent(false);
+    }
+  };
+
+  const handleGrade = async () => {
+    if (!answerKey || !studentAnswers) {
+      alert('Please create answer key and process student answer first');
+      return;
+    }
+
+    setGrading(true);
+    setGradingError(null);
+    setGradingResult(null);
+
+    const answerKeyWithMarks = addDefaultMarks(answerKey);
+
+    try {
+      const res = await answerAPI.gradeStudentAnswer(
+        answerKeyWithMarks,
+        studentAnswers,
+        studentName
+      );
+      if (res.success) {
+        setGradingResult(res);
+      } else {
+        setGradingError(res.error || 'Grading failed');
+      }
+    } catch (err) {
+      setGradingError(err.message || 'Request failed');
+    } finally {
+      setGrading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setQuestionPaper(null);
+    setModelSolution(null);
+    setAnswerKey(null);
+    setAnswerKeyError(null);
+    setStudentFile(null);
+    setStudentAnswers(null);
+    setStudentError(null);
+    setGradingResult(null);
+    setGradingError(null);
+  };
+
+  const keyData = answerKey?.answer_key || answerKey;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-4xl mx-auto px-4">
-        {/* Header */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h1 className="text-3xl font-bold text-gray-900">Answer Sheet Processor</h1>
-          <p className="text-gray-600 mt-2">Upload student answer sheets and get mapped answers</p>
+    <div className="min-h-screen bg-slate-50 py-8">
+      <div className="max-w-3xl mx-auto px-4">
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-slate-800">Answer Checker</h1>
+          <p className="text-slate-600 mt-1">Upload question paper, model solution, and student answer to grade.</p>
         </div>
 
-        {/* Upload Form */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 className="text-xl font-semibold mb-4">Process Answer Sheet</h2>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* File Upload */}
+        {/* Step 1 & 2: Question paper + model solution */}
+        <section className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4">1. Question Paper & Model Solution</h2>
+          <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Student Answer Sheet
-              </label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Question Paper (PDF)</label>
               <input
                 type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                onChange={handleFileChange}
-                className="block w-full text-sm text-gray-500
-                  file:mr-4 file:py-2 file:px-4
-                  file:rounded file:border-0
-                  file:text-sm file:font-semibold
-                  file:bg-blue-50 file:text-blue-700
-                  hover:file:bg-blue-100"
+                accept=".pdf"
+                onChange={(e) => setQuestionPaper(e.target.files[0])}
+                className="block w-full text-sm text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700"
               />
-              {file && (
-                <p className="mt-2 text-sm text-gray-600">
-                  Selected: {file.name} ({(file.size / 1024).toFixed(2)} KB)
-                </p>
-              )}
+              {questionPaper && <p className="mt-1 text-xs text-slate-500">{questionPaper.name}</p>}
             </div>
-
-            {/* Question Format */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Question Format
-              </label>
-              <textarea
-                value={questionFormat}
-                onChange={(e) => setQuestionFormat(e.target.value)}
-                rows={3}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2 border"
-                placeholder="Q.1 i), ii), iii); Q.2 i), ii), iii)"
+              <label className="block text-sm font-medium text-slate-700 mb-1">Model Solution (PDF)</label>
+              <input
+                type="file"
+                accept=".pdf"
+                onChange={(e) => setModelSolution(e.target.files[0])}
+                className="block w-full text-sm text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700"
               />
-              <p className="mt-1 text-xs text-gray-500">
-                Example: Q.1 i), ii), iii), iv), v); Q.2 i), ii), iii)
-              </p>
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={processing || !file}
-              className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-medium"
-            >
-              {processing ? 'Processing...' : 'Process Answer Sheet'}
-            </button>
-          </form>
-        </div>
-
-        {/* Result */}
-        {result && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-xl font-semibold mb-4">Result</h2>
-
-              {result.success ? (
-                <div>
-                  <div className="bg-green-50 border border-green-200 rounded p-4 mb-4">
-                    <p className="text-green-800 font-medium">✓ Processing Successful!</p>
-                    <p className="text-green-600 text-sm mt-1">
-                      Status: {result.result.status}
-                    </p>
-                  </div>
-
-                  {/* Raw Extractions */}
-                  {result.result.raw_extractions && (
-                    <div className="mb-6">
-                      <h3 className="font-semibold text-lg mb-3">Dual Text Extraction</h3>
-                      <div className="grid grid-cols-2 gap-4">
-                        {/* Marker API Extraction */}
-                        <div className="border rounded p-4 bg-blue-50">
-                          <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-semibold text-blue-700">Marker API (OCR)</h4>
-                            <span className="text-xs text-blue-600">
-                              {result.result.raw_extractions.marker_length} chars
-                            </span>
-                          </div>
-                          <div className="bg-white rounded p-3 max-h-64 overflow-y-auto">
-                            <pre className="text-xs text-gray-700 whitespace-pre-wrap font-mono">
-                              {result.result.raw_extractions.marker || '[Not available]'}
-                            </pre>
-                          </div>
-                        </div>
-
-                        {/* GPT-4 Extraction */}
-                        <div className="border rounded p-4 bg-green-50">
-                          <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-semibold text-green-700">GPT-4 Vision</h4>
-                            <span className="text-xs text-green-600">
-                              {result.result.raw_extractions.gpt4_length} chars
-                            </span>
-                          </div>
-                          <div className="bg-white rounded p-3 max-h-64 overflow-y-auto">
-                            <pre className="text-xs text-gray-700 whitespace-pre-wrap font-mono">
-                              {result.result.raw_extractions.gpt4 || '[Not available]'}
-                            </pre>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                {result.result.mapped_answers && (
-                  <div className="space-y-4">
-                    <h3 className="font-semibold text-lg">Mapped Answers:</h3>
-                    {Object.entries(result.result.mapped_answers).map(([qNum, qData]) => (
-                      <div key={qNum} className="border rounded p-4 bg-gray-50">
-                        <h4 className="font-semibold text-blue-600 mb-2">{qNum}</h4>
-
-                        {qData.main_answer && (
-                          <div className="mb-2">
-                            <p className="text-sm font-medium text-gray-700">Main Answer:</p>
-                            <p className="text-sm text-gray-600">{qData.main_answer}</p>
-                          </div>
-                        )}
-
-                        {qData.sub_questions && Object.keys(qData.sub_questions).length > 0 && (
-                          <div>
-                            <p className="text-sm font-medium text-gray-700 mb-1">Sub-questions:</p>
-                            {Object.entries(qData.sub_questions).map(([subId, answerObj]) => {
-                              const answerText = typeof answerObj === 'string' ? answerObj : answerObj.answer;
-                              const source = typeof answerObj === 'object' ? answerObj.source : null;
-
-                              return (
-                                <div key={subId} className="ml-4 mb-2 flex items-start gap-2">
-                                  <span className="font-medium text-gray-700">{subId})</span>
-                                  <div className="flex-1">
-                                    <span className="text-gray-600">{answerText}</span>
-                                    {source && (
-                                      <span className={`ml-2 px-2 py-0.5 text-xs rounded ${
-                                        source === 'marker' ? 'bg-blue-100 text-blue-700' :
-                                        source === 'gpt4' ? 'bg-green-100 text-green-700' :
-                                        source === 'both' ? 'bg-purple-100 text-purple-700' :
-                                        'bg-gray-100 text-gray-700'
-                                      }`}>
-                                        {source === 'marker' ? 'Marker API' :
-                                         source === 'gpt4' ? 'GPT-4' :
-                                         source === 'both' ? 'Both' : source}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-                </div>
-              ) : (
-                <div className="bg-red-50 border border-red-200 rounded p-4">
-                  <p className="text-red-800 font-medium">✗ Processing Failed</p>
-                  <p className="text-red-600 text-sm mt-1">{result.error}</p>
-                </div>
-              )}
+              {modelSolution && <p className="mt-1 text-xs text-slate-500">{modelSolution.name}</p>}
             </div>
           </div>
-        )}
+          <button
+            onClick={handleCreateAnswerKey}
+            disabled={creatingKey || !questionPaper || !modelSolution}
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {creatingKey ? 'Creating Answer Key...' : 'Create Answer Key'}
+          </button>
+          {answerKeyError && <p className="mt-2 text-sm text-red-600">{answerKeyError}</p>}
 
-        {/* Processed List */}
-        {processedList.length > 0 && (
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-semibold mb-4">
-              Processed Students ({processedList.length})
-            </h2>
-            <div className="space-y-2">
-              {processedList.map((student, idx) => (
-                <div key={idx} className="border-l-4 border-blue-500 pl-4 py-2 bg-gray-50">
-                  <p className="font-medium">{student.filename}</p>
-                  <p className="text-sm text-gray-600">
-                    Processed: {new Date(student.processed_at).toLocaleString()}
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Status: {student.result.status}
-                  </p>
+          {keyData && (
+            <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 max-h-64 overflow-y-auto">
+              <h3 className="font-medium text-slate-700 mb-2">Answer Key</h3>
+              {Object.entries(keyData).map(([qNum, q]) => (
+                <div key={qNum} className="mb-3">
+                  <span className="font-semibold text-blue-600">{qNum}</span>
+                  {q.sub_questions && (
+                    <div className="ml-3 mt-1 space-y-1">
+                      {Object.entries(q.sub_questions).map(([sub, data]) => (
+                        <div key={sub} className="text-sm">
+                          <span className="text-slate-600 font-medium">{sub})</span>{' '}
+                          <span className="text-slate-700">{data.answer?.slice(0, 80)}{data.answer?.length > 80 ? '...' : ''}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
+          )}
+        </section>
+
+        {/* Step 3: Student answer */}
+        <section className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4">2. Student Answer Sheet</h2>
+          {!answerKey && <p className="text-sm text-amber-600 mb-2">Create answer key first.</p>}
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Student Name</label>
+              <input
+                type="text"
+                value={studentName}
+                onChange={(e) => setStudentName(e.target.value)}
+                placeholder="Student Name"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Student Answer (PDF)</label>
+              <input
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                onChange={(e) => setStudentFile(e.target.files[0])}
+                className="block w-full text-sm text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700"
+              />
+              {studentFile && <p className="mt-1 text-xs text-slate-500">{studentFile.name}</p>}
+            </div>
           </div>
-        )}
+          <button
+            onClick={handleProcessStudent}
+            disabled={processingStudent || !studentFile || !answerKey}
+            className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {processingStudent ? 'Processing...' : 'Process Student Answer'}
+          </button>
+          {studentError && <p className="mt-2 text-sm text-red-600">{studentError}</p>}
+
+          {studentAnswers && (
+            <div className="mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 max-h-64 overflow-y-auto">
+              <h3 className="font-medium text-slate-700 mb-2">Extracted Student Answers</h3>
+              {Object.entries(studentAnswers).map(([qNum, q]) => (
+                <div key={qNum} className="mb-3">
+                  <span className="font-semibold text-green-600">{qNum}</span>
+                  {q.sub_questions && (
+                    <div className="ml-3 mt-1 space-y-1">
+                      {Object.entries(q.sub_questions).map(([sub, data]) => (
+                        <div key={sub} className="text-sm">
+                          <span className="text-slate-600 font-medium">{sub})</span>{' '}
+                          <span className="text-slate-700">{data.answer?.slice(0, 80)}{data.answer?.length > 80 ? '...' : ''}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Step 4: Grade */}
+        <section className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-slate-800 mb-4">3. Grade</h2>
+          <button
+            onClick={handleGrade}
+            disabled={grading || !answerKey || !studentAnswers}
+            className="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {grading ? 'Grading...' : 'Grade Student'}
+          </button>
+          {gradingError && <p className="mt-2 text-sm text-red-600">{gradingError}</p>}
+
+          {gradingResult?.summary && (
+            <div className="mt-6 space-y-4">
+              <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                <p className="font-semibold text-green-800">
+                  Score: {gradingResult.summary.total_marks_obtained} / {gradingResult.summary.total_marks_possible}
+                </p>
+                <p className="text-green-700 text-lg font-bold">{gradingResult.summary.percentage}%</p>
+              </div>
+              <div className="p-4 bg-slate-50 rounded-lg border border-slate-200 max-h-80 overflow-y-auto">
+                <h3 className="font-medium text-slate-700 mb-2">Feedback by Question</h3>
+                {Object.entries(gradingResult.grading_results || {}).map(([qNum, q]) => (
+                  <div key={qNum} className="mb-4">
+                    <p className="font-semibold text-slate-800">{qNum} — {q.total_marks_obtained}/{q.total_marks_possible}</p>
+                    {q.sub_questions && (
+                      <div className="ml-3 mt-2 space-y-2">
+                        {Object.entries(q.sub_questions).map(([sub, s]) => (
+                          <div key={sub} className="text-sm border-l-2 border-blue-200 pl-3">
+                            <p className="text-slate-600"><strong>{sub})</strong> {s.marks_obtained}/{s.total_marks}</p>
+                            {s.strength && <p className="text-green-700">✓ {s.strength}</p>}
+                            {s.weakness && <p className="text-amber-700">⚠ {s.weakness}</p>}
+                            {s.improvement && <p className="text-blue-700">→ {s.improvement}</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+
+        <button
+          onClick={handleReset}
+          className="text-sm text-slate-500 hover:text-slate-700 underline"
+        >
+          Start Over
+        </button>
       </div>
     </div>
   );
