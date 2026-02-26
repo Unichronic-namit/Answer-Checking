@@ -29,11 +29,19 @@ Thumbs.db
 
 # Project specific
 uploads/
+answer_checker/uploads/
+answer_checker/upload/
+answer_checker/outputs/
 outputs/
 *.pdf
 *.json
 !package.json
 !package-lock.json
+!**/package.json
+!**/package-lock.json
+
+# Build
+answer_checker/frontend/dist/
 
 # Environment variables
 .env
